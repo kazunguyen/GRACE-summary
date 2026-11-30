@@ -86,6 +86,7 @@ Chúng tôi đã xem các chỉ số kiểm thử của nhóm Tier 1 trên cả 
 | Trình dựng prompt B1-full | Sau khi tiếp xúc tập kiểm thử, chúng tôi sửa trình dựng prompt cho lượt test. Hai phiên bản test khác nhau ở 4.753/5.006 prompt. Bản sửa tái tạo đúng phần đồ thị của cả 5.005 prompt xác thực, nên lượt test đã sửa giữ ngưỡng 0,99 trên Devign và 0,01 trên ReVeal. [Kiểm toán trình dựng prompt](https://github.com/kazunguyen/GRACE-summary/blob/28405417703f24c594045074bdbe57b8c11a2d5e/worklogs/2026-11-12_bao_cao_metric_cac_arm_hoan_tat.md#L405) |
 | B2-rand ReVeal, seed 42/43 | Mỗi lượt gộp bản ghi từ hai cấu hình môi trường chạy. Cả hai dùng SciPy 1.16.3. Seed 44 dùng một cấu hình cho toàn bộ tập kiểm thử ReVeal và cho cùng kết luận theo biên AUROC. Chưa có phép so cùng ID và prompt giữa hai cấu hình. |
 | B2-nolabel, B2-labelonly và B2-rep trên tập kiểm thử | Đã đối chiếu bản ghi, mô hình, điểm số và log của sáu tiến trình. Bằng chứng về việc nạp các lớp lên GPU và hồ sơ môi trường của chính các tiến trình này còn thiếu. [Kiểm toán môi trường chạy](https://github.com/kazunguyen/GRACE-summary/blob/28405417703f24c594045074bdbe57b8c11a2d5e/Runs-management/runtime_session_reconciliation_20261110/REPORT.md#L9) |
+| Điểm B2 trong Step 6 | Lượt phân tích Step 6 đầu tiên dùng bản ghi B2 từ trước khi sửa kho ví dụ, đợt sửa này thay ví dụ truy hồi của 28 hàm xác thực và 38 hàm kiểm thử Devign. Chúng tôi chạy lại Step 6 với điểm B2 đã sửa. Ước lượng trên Devign đổi ở chữ số thập phân thứ ba, không phán quyết nào đổi; ReVeal không bị ảnh hưởng. Mục 4.5 và Phụ lục C báo cáo lượt chạy lại. Phép kiểm số ca sửa của H5.3 dùng phân vị 95% như bản đăng ký; mã phân tích từng dùng phân vị 97,5%, và tiêu chí đạt ở cả hai mức. [Nhật ký thay đổi](https://github.com/kazunguyen/GRACE-summary/blob/bc4b745/CHANGES_AFTER_PREREG.md) |
 | B1-H2 và nhóm B3 | Các biến thể đồ thị có bằng chứng và cặp tương phản là thăm dò theo Phương án 1. Cấu hình B3 được báo cáo dùng một cặp ví dụ cố định cho mỗi bộ dữ liệu. |
 | Phạm vi bài hội thảo | Giai đoạn 2 sẽ đánh giá đầy đủ mức độ liên quan về cơ chế và phân xử nhãn. Đợt chấm A/B 30 ca cung cấp kết quả mô tả. |
 
@@ -171,14 +172,14 @@ SUP-LR cao hơn B2 0,1593 MCC [0,0952; 0,2267] trên Devign và 0,1939 [0,1136; 
 
 | Bộ dữ liệu | τ chung | MCC P_pre | MCC P_post | ΔMCC P_post − P_pre [KTC 95%] |
 |---|---:|---:|---:|---:|
-| Devign | 0,53 | 0,2866 | 0,2858 | −0,0008 [−0,0095; 0,0080] |
+| Devign | 0,53 | 0,2866 | 0,2850 | −0,0016 [−0,0107; 0,0075] |
 | ReVeal | 0,20 | 0,3769 | 0,3690 | −0,0078 [−0,0169; −0,0010] |
 
 Khi dùng hai ngưỡng xác thực chọn riêng, cận trên của chênh lệch MCC trên ReVeal tăng lên 0,0260. Tại ngưỡng chung, khoảng tin cậy của ReVeal nằm hoàn toàn dưới 0.
 
-So với H3-B trên toàn bộ tập kiểm thử, B2 sửa 397 lỗi và gây thêm 718 lỗi trên Devign. Trên ReVeal, B2 sửa 164 lỗi và gây thêm 875 lỗi. Phân vị 97,5% của số ca sửa được nhờ bộ dự đoán ngẫu nhiên có cùng tỷ lệ dự đoán dương là 465,05 và 176,15. Trên Devign, phương án luôn đoán âm sửa 764 ca và gây thêm 998 lỗi. Phương án luôn đoán dương sửa 257 ca và gây thêm 713 lỗi. Trên ReVeal, hai cặp số tương ứng là 201/116 và 114/1.843. Nếu biết trước để chọn dự đoán đúng mỗi khi ít nhất một trong hai mô hình đoán đúng, độ chính xác đạt 77,16% trên Devign và 93,36% trên ReVeal, so với 62,63% và 86,15% của H3-B.
+So với H3-B trên toàn bộ tập kiểm thử, B2 sửa 400 lỗi và gây thêm 716 lỗi trên Devign. Trên ReVeal, B2 sửa 164 lỗi và gây thêm 875 lỗi. Theo bản đăng ký, mốc so sánh là phân vị 95% của số ca sửa được nhờ bộ dự đoán ngẫu nhiên có cùng tỷ lệ dự đoán dương: 464,0 trên Devign và 173,3 trên ReVeal. Số ca B2 sửa được không vượt mốc này ở cả hai bộ dữ liệu. Trên Devign, phương án luôn đoán âm sửa 764 ca và gây thêm 998 lỗi. Phương án luôn đoán dương sửa 257 ca và gây thêm 713 lỗi. Trên ReVeal, hai cặp số tương ứng là 201/116 và 114/1.843. Nếu biết trước để chọn dự đoán đúng mỗi khi ít nhất một trong hai mô hình đoán đúng, độ chính xác đạt 77,27% trên Devign và 93,36% trên ReVeal, so với 62,63% và 86,15% của H3-B.
 
-Ở ngân sách truy vấn 10%, định tuyến theo lợi ích thay đổi BA so với định tuyến ngẫu nhiên +0,0204 [0,0138; 0,0270] trên Devign và −0,0487 [−0,0748; −0,0249] trên ReVeal. Chỉ ReVeal đáp ứng các tiêu chí H5.3 để loại trừ lợi ích của định tuyến. Phụ lục C trình bày các mức ngân sách khác.
+Ở ngân sách truy vấn 10%, định tuyến theo lợi ích thay đổi BA so với định tuyến ngẫu nhiên +0,0195 [0,0129; 0,0262] trên Devign và −0,0487 [−0,0748; −0,0249] trên ReVeal. Chỉ ReVeal đáp ứng các tiêu chí H5.3 để loại trừ lợi ích của định tuyến. Phụ lục C trình bày các mức ngân sách khác.
 
 ### 4.6 Độ liên quan của ví dụ truy hồi và lỗi (RQ6)
 
@@ -240,8 +241,8 @@ Cấu hình B3 thăm dò dùng một cặp ví dụ cố định cho mỗi bộ 
 | Bộ dữ liệu | Ngân sách | Số truy vấn | BA khi định tuyến theo lợi ích | BA ngẫu nhiên (trung bình) | Số ca sửa đúng / gây thêm lỗi |
 |---|---:|---:|---:|---:|---:|
 | Devign | 5% | 137 | 0,6448 | 0,6336 | 34 / 15 |
-| Devign | 10% | 274 | 0,6482 | 0,6279 | 55 / 25 |
-| Devign | 25% | 683 | 0,6444 | 0,6104 | 128 / 97 |
+| Devign | 10% | 274 | 0,6475 | 0,6280 | 54 / 26 |
+| Devign | 25% | 683 | 0,6444 | 0,6109 | 127 / 96 |
 | ReVeal | 5% | 114 | 0,6643 | 0,6943 | 47 / 24 |
 | ReVeal | 10% | 228 | 0,6402 | 0,6888 | 68 / 41 |
 | ReVeal | 25% | 569 | 0,6065 | 0,6651 | 85 / 93 |
@@ -267,6 +268,7 @@ Trên dev-100, tỷ lệ dự đoán dương của Devign tăng từ 29% lên 66
 - [Đề cương chuẩn Option 1](https://github.com/kazunguyen/GRACE-summary/blob/main/docs/20261111/Option1-De_cuong_nghien_cuu_GRACE_hop_nhat.docx), [lộ trình rút gọn](https://github.com/kazunguyen/GRACE-summary/blob/main/docs/20261111/Option1-Danh_gia_tien_do_va_lo_trinh_GRACE_2026-11-11.docx) và [nội dung đăng ký trong repo](https://github.com/kazunguyen/GRACE-summary/blob/28405417703f24c594045074bdbe57b8c11a2d5e/preregistration_en.md).
 - Bảng A–C. [CSV của kit theo ngưỡng đăng ký](https://github.com/kazunguyen/GRACE-summary/tree/main/%5BOfficial%5D-Paper/evidence/tables_prereg), [CSV theo ngưỡng hồi cứu](https://github.com/kazunguyen/GRACE-summary/tree/main/%5BOfficial%5D-Paper/evidence/tables_corrected), [các phép so PA1 đầy đủ](https://github.com/kazunguyen/GRACE-summary/blob/28405417703f24c594045074bdbe57b8c11a2d5e/Runs-management/analysis_pa1_20261111/full_tables/contrasts.csv) và [báo cáo metric ngày 12/11](https://github.com/kazunguyen/GRACE-summary/blob/28405417703f24c594045074bdbe57b8c11a2d5e/worklogs/2026-11-12_bao_cao_metric_cac_arm_hoan_tat.md). H3.1c trong CSV của kit là phân tích thăm dò B1-H2.
 - Bảng C trong bài dùng các hàng full và locked_B2 của [sổ độ nhạy nhãn PA1](https://github.com/kazunguyen/GRACE-summary/blob/28405417703f24c594045074bdbe57b8c11a2d5e/Runs-management/analysis_pa1_20261111/full_tables/sensitivity.csv). Bảng C của kit dùng ngưỡng chung 0,5.
-- Bảng D và định tuyến. [Phân tích ngưỡng chung](https://github.com/kazunguyen/GRACE-summary/blob/main/%5BOfficial%5D-Paper/evidence/h52_shared_threshold.json) và [báo cáo metric §1.5](https://github.com/kazunguyen/GRACE-summary/blob/28405417703f24c594045074bdbe57b8c11a2d5e/worklogs/2026-11-12_bao_cao_metric_cac_arm_hoan_tat.md#L194).
+- Bảng D, số ca sửa/gây thêm lỗi, định tuyến và Phụ lục C dùng Step 6 với điểm B2 chuẩn (sau khi chạy lại 66 dòng đổi ví dụ). [Phân tích ngưỡng chung](https://github.com/kazunguyen/GRACE-summary/blob/main/%5BOfficial%5D-Paper/evidence/h52_shared_threshold.json), [lượt chạy lại Step 6 tại commit bc4b745](https://github.com/kazunguyen/GRACE-summary/tree/bc4b745/STEP6_supervised_anchors/runs/complementarity_step6/step6_lock_64fb2c99d904_rerun_canonical_b2_20261125) và [nhật ký thay đổi ngày 25/11](https://github.com/kazunguyen/GRACE-summary/blob/bc4b745/CHANGES_AFTER_PREREG.md). Bảng D: P_post − P_pre tại ngưỡng xác thực của P_pre. Sửa/gây thêm lỗi: B2 tại ngưỡng 0,5 so với H3-B. Định tuyến: bộ định tuyến theo lợi ích trừ trung bình của 20 bộ định tuyến ngẫu nhiên.
+- [Gói tái tạo](https://github.com/kazunguyen/GRACE-summary/tree/bc4b745/reproduction) dựng lại Bảng A–D và sổ PA1 từ điểm đã lưu, rồi đối chiếu với các tệp trên.
 - RQ6. [Nhật ký chấm 30 ca và kết quả giải mã A/B](https://github.com/kazunguyen/GRACE-summary/blob/28405417703f24c594045074bdbe57b8c11a2d5e/worklogs/2026-11-12_step8_cham_mu_30_ca.md).
 - [Đối chiếu sau khi bổ sung validation](https://github.com/kazunguyen/GRACE-summary/blob/main/worklogs/2026-11-13_pa1_bo_sung_validation_va_doi_chieu_bang.md) và [biên bản kiểm toán độc lập](https://github.com/kazunguyen/GRACE-summary/blob/28405417703f24c594045074bdbe57b8c11a2d5e/worklogs/2026-11-13_pa1_doi_soat_doc_lap_le_anh_duy.md). Biên bản liệt kê các CI Duy tự tính và các CI được đối chiếu với kết quả đã lưu.

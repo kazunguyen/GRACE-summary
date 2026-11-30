@@ -1,5 +1,8 @@
 {
   "threshold_rule": "Apply P_pre validation OOF tau to both test score vectors",
+  "b2_scores": "canonical B2 (frozen donor 20261102, after the 66-row donor rerun)",
+  "source_run": "STEP6_supervised_anchors/runs/complementarity_step6/step6_lock_64fb2c99d904_rerun_canonical_b2_20261125/rerun_summary.json (table_d_shared_threshold)",
+  "supersedes": "run3-B2 values from lock step6_lock_64fb2c99d904_44f00d19 (Devign delta -0.00077 [-0.00952, 0.00795]); see CHANGES_AFTER_PREREG.md, 2026-11-25",
   "results": [
     {
       "dataset": "devign",
@@ -7,11 +10,11 @@
       "n_clusters": 2068,
       "tau_shared": 0.53,
       "mcc_pre": 0.2865809753567632,
-      "mcc_post": 0.2858130262912378,
+      "mcc_post": 0.284965728502562,
       "delta_mcc_ci95": {
-        "delta": -0.0007679490655254084,
-        "lo": -0.009518751281818972,
-        "hi": 0.007954995579989216,
+        "delta": -0.0016152468542011689,
+        "lo": -0.010705478411467835,
+        "hi": 0.0074804349675571865,
         "n_boot": 5000,
         "n_degenerate": 0,
         "seed": 20261117,
@@ -41,19 +44,18 @@
     }
   ],
   "inputs_sha256": {
-    "docs/20261111/grace_diag_kit.zip": "2b29dfd3a369c7defecc506af2db9aa18d0c3ce8fdb6970b47734bf471fb2a2b",
-    "Runs-management/analysis_pa1_20261111/recompute.py": "35df6874d348c1d59d43c470cc94956abd313d2e5aaef2d18462b3dc69ae290d",
-    "STEP6_supervised_anchors/runs/complementarity_step6/step6_lock_64fb2c99d904_44f00d19/devign/joined_test.csv": "fbc408df39b02ead646584d76a76ec438803b7b389f772a85f007beb07900f87",
+    "STEP6_supervised_anchors/src/rerun_step6_canonical_b2.py": "498cba3f8841777c446ab9fe697fcd8c97e6cdc78cdec884bea99bc8a5150fa7",
     "STEP6_supervised_anchors/src/step6_complementarity.py": "882a5c8bc364ee90d73255afc6e4e62decd834d3d6d43f38cc42894864975fdc",
     "STEP6_supervised_anchors/runs/complementarity_step6/step6_lock_64fb2c99d904_44f00d19/analysis_manifest.json": "e997e5f82a0ba0a2e7e08c76012e59097382b229b86150c4b19dde25c00cee78",
-    "STEP6_supervised_anchors/runs/complementarity_step6/step6_lock_64fb2c99d904_44f00d19/devign/complementarity_step6.json": "3bcabe54ed92df7dea583e17da5c5483bdc77b28ff49450e41a8d9cfb16661a1",
-    "STEP6_supervised_anchors/runs/complementarity_step6/step6_lock_64fb2c99d904_44f00d19/devign/joined_validation.csv": "1c157107f3ea964cbcd7989b6cfb3dc4c1cd083dcb04edb28f540f56288b28f2",
-    "STEP6_supervised_anchors/runs/h3b_locked/step6_lock_64fb2c99d904/devign/xpre_validation.npz": "44898c6090a9705d3e84d9ec9aefa0b0ce335766335886199976695ae6c37fa1",
-    "STEP6_supervised_anchors/runs/h3b_locked/step6_lock_64fb2c99d904/devign/xpre_test.npz": "7122bbb11dc4819418447ea7bb280628533c1ca828ce6761c3d19a34b024b5b7",
-    "STEP6_supervised_anchors/runs/complementarity_step6/step6_lock_64fb2c99d904_44f00d19/reveal/joined_test.csv": "3e1a3c2cde0e95c2a5b2c432bb6c9f4318ecfc33bd656a0054b1036e339d4b8a",
-    "STEP6_supervised_anchors/runs/complementarity_step6/step6_lock_64fb2c99d904_44f00d19/reveal/complementarity_step6.json": "55612876d34951e68c39016b9c8a0d0a5a85334c4785c8dc8e88ed85fef44ac0",
-    "STEP6_supervised_anchors/runs/complementarity_step6/step6_lock_64fb2c99d904_44f00d19/reveal/joined_validation.csv": "4afeb73c3d62111e08081432e488ebcc779d37ac7e92d0494664da3bbbbbad1f",
-    "STEP6_supervised_anchors/runs/h3b_locked/step6_lock_64fb2c99d904/reveal/xpre_validation.npz": "fd88b1426aa6d2cd2cfcfbc6eb195f1b489194bf34bdbb2a486676601b0b60a8",
+    "STEP6_supervised_anchors/runs/complementarity_step6/step6_lock_64fb2c99d904_rerun_canonical_b2_20261125/devign/joined_validation.csv": "cc7023c24f1a74bed9ceedd6d631fc2ab8eab60776d1b9e89b696e246f2af1c5",
+    "STEP6_supervised_anchors/runs/complementarity_step6/step6_lock_64fb2c99d904_rerun_canonical_b2_20261125/devign/joined_test.csv": "ab974623c80ad4c203a3a18ea0c486396e31688a74de07d159c5e6ff302031d4",
+    "STEP6_supervised_anchors/runs/complementarity_step6/step6_lock_64fb2c99d904_rerun_canonical_b2_20261125/devign/complementarity_step6.json": "d56c95516bdee2603814f74bb0a364c68bbda2f178a281883aa2d5be2f68f2cf",
+    "STEP6_supervised_anchors/runs/h3b_locked/step6_lock_64fb2c99d904/devign/xpre_validation.npz": "0f802b53b8976da64b3b1a69499fbd637a0a69ac84b308cdd39fe834ff8d0a04",
+    "STEP6_supervised_anchors/runs/h3b_locked/step6_lock_64fb2c99d904/devign/xpre_test.npz": "e748a419ffcb44dd655cc1f73fba653ea8e1db399cea2037aef67484d1f32fb2",
+    "STEP6_supervised_anchors/runs/complementarity_step6/step6_lock_64fb2c99d904_rerun_canonical_b2_20261125/reveal/joined_validation.csv": "894f12eeb9a2bdab1bddf4ae09fbbbb06835d234320a8a2598a600c2c9e5405e",
+    "STEP6_supervised_anchors/runs/complementarity_step6/step6_lock_64fb2c99d904_rerun_canonical_b2_20261125/reveal/joined_test.csv": "e71379f03d7651967a912d4f63b49479163f0027c2c052edcf468987c897b387",
+    "STEP6_supervised_anchors/runs/complementarity_step6/step6_lock_64fb2c99d904_rerun_canonical_b2_20261125/reveal/complementarity_step6.json": "55612876d34951e68c39016b9c8a0d0a5a85334c4785c8dc8e88ed85fef44ac0",
+    "STEP6_supervised_anchors/runs/h3b_locked/step6_lock_64fb2c99d904/reveal/xpre_validation.npz": "cee3cc49f64d1d08944d4cb1f6abb0ae21ba34783e318acdeb0eb4a13878ce47",
     "STEP6_supervised_anchors/runs/h3b_locked/step6_lock_64fb2c99d904/reveal/xpre_test.npz": "f5113d4e81d3b02cd9017a24214f19ab15af71df0bbd1a8802d9e47ec9c290f1"
   }
 }

@@ -57,3 +57,21 @@ Lưu vào git: báo cáo lượt chạy, sổ PA1 bản B2 chuẩn và danh sác
 - Teammate chạy lại gói trên một máy khác (WSL hoặc Linux) để xác nhận độc lập.
 - Sau khi cập nhật số trong bản thảo: ghi commit cố định của gói vào chú thích từng bảng, theo yêu cầu của thầy.
 - Bổ sung vào gói khi có: mã SRC-34 và lượt chạy Ext20 ngày 28/11 (phần Dũng); phép đối chứng 47 với 149 đặc trưng nếu làm.
+
+## Cập nhật số Step 6 trong bản thảo (cùng ngày, sau khi đóng gói)
+
+Theo góp ý của thầy ngày 30/11 (mục 2): dùng Step 6 với B2 chuẩn làm số chính, cập nhật đồng thời hai bản ngôn ngữ, Bảng D, §4.5 và phụ lục định tuyến; H5.3 dùng phân vị 95%.
+
+- `[Official]-Paper/paper_draft_v1.md` và `paper_draft_v1_vi.md`, sửa giống nhau ở hai bản:
+  - Bảng D, dòng Devign: MCC P_post 0,2858 → 0,2850; ΔMCC −0,0008 [−0,0095; 0,0080] → −0,0016 [−0,0107; 0,0075]. ReVeal giữ nguyên.
+  - §4.5: số ca sửa/gây thêm lỗi trên Devign 397/718 → 400/716; mốc so sánh đổi từ phân vị 97,5 (465,05; 176,15) sang phân vị 95 theo bản đăng ký (464,0; 173,3), thêm câu kết luận số ca sửa không vượt mốc; oracle trên Devign 77,16% → 77,27%; ΔBA định tuyến theo lợi ích so với ngẫu nhiên ở ngân sách 10% +0,0204 [0,0138; 0,0270] → +0,0195 [0,0129; 0,0262].
+  - Phụ lục C, Devign: 10% BA 0,6482 → 0,6475, BA ngẫu nhiên 0,6279 → 0,6280, sửa/gây lỗi 55/25 → 54/26; 25% BA ngẫu nhiên 0,6104 → 0,6109, sửa/gây lỗi 128/97 → 127/96; mức 5% không đổi.
+  - §3.5, bảng sai lệch: thêm dòng "Step 6 B2 scores" về việc chạy lại Step 6 và việc dùng phân vị 95.
+  - Mục nguồn: thay link báo cáo metric 12/11 (số cũ) bằng lượt chạy lại Step 6 và `CHANGES_AFTER_PREREG.md` tại commit `bc4b745`; ghi chiều lấy hiệu và ngưỡng của Bảng D, sửa/gây lỗi, định tuyến; thêm link gói tái tạo.
+- `[Official]-Paper/evidence/h52_shared_threshold.json`: sinh lại từ `rerun_summary.json` của lượt Step 6 với B2 chuẩn; ghi nguồn, bản bị thay thế và hash đầu vào mới.
+- Mọi số mới lấy từ `STEP6_supervised_anchors/runs/complementarity_step6/step6_lock_64fb2c99d904_rerun_canonical_b2_20261125/`, là kết quả gói tái tạo đã dựng lại trùng byte.
+
+Còn cần:
+- Bảng A–C chưa có chú thích chiều lấy hiệu, ngưỡng và commit nguồn cho từng bảng. Thầy yêu cầu việc này ở mục 2; đặc biệt cần ghi rõ Bảng C dùng ngưỡng B2 đã khóa.
+- Các ý còn lại trong góp ý của thầy cho bản thảo (mục 1 và 3) chưa làm: đặt ngưỡng đăng ký cạnh ngưỡng hồi cứu, giới hạn phát biểu, công trình liên quan, phần Ext20 và phụ lục C2/B1-H2/v5.
+- Thống nhất cách viết về B1-full (§3.5 với §4.3 và §6), việc tồn từ trước.

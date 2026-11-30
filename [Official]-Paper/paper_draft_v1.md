@@ -86,6 +86,7 @@ We inspected Tier 1 test metrics on both benchmarks before registration. In run 
 | B1-full renderer | After test exposure we corrected the test renderer. The two test versions differ on 4,753 of 5,006 prompts. The corrected renderer reproduced the graph blocks of all 5,005 validation prompts, so the corrected test uses the existing validation cutoffs of 0.99 (Devign) and 0.01 (ReVeal). [Renderer audit](https://github.com/kazunguyen/GRACE-summary/blob/28405417703f24c594045074bdbe57b8c11a2d5e/worklogs/2026-11-12_bao_cao_metric_cac_arm_hoan_tat.md#L405) |
 | B2-rand ReVeal, seeds 42/43 | Each run combines two runtime contracts. Both used SciPy 1.16.3. Seed 44 used one contract across ReVeal test and gave the same conclusion at the AUROC margin. We lack a same-ID, same-prompt comparison across the two contracts. |
 | B2-nolabel, B2-labelonly and B2-rep test | Records, model, scores, and process logs match for the six test processes. Evidence for native GPU layer placement and full provenance from those processes is incomplete. [Runtime audit](https://github.com/kazunguyen/GRACE-summary/blob/28405417703f24c594045074bdbe57b8c11a2d5e/Runs-management/runtime_session_reconciliation_20261110/REPORT.md#L9) |
+| Step 6 B2 scores | The first Step 6 analysis used B2 records from before a donor correction that changed the retrieved example for 28 Devign validation and 38 Devign test functions. We reran Step 6 with the corrected B2 scores. Devign estimates changed in the third decimal and no verdict changed; ReVeal was unaffected. Section 4.5 and Appendix C report the rerun. The H5.3 repair check uses the registered 95th percentile; the analysis code had used the 97.5th, and the criterion holds at both. [Change log](https://github.com/kazunguyen/GRACE-summary/blob/bc4b745/CHANGES_AFTER_PREREG.md) |
 | B1-H2 and B3 family | The graph evidence variant and contrastive-pair variants are exploratory in Option 1. The reported B3 configuration used a fixed pair per dataset. |
 | Workshop scope | Full mechanism relevance and benchmark label adjudication are deferred. The 30-case A/B review is a descriptive pilot. |
 
@@ -171,14 +172,14 @@ SUP-LR exceeded B2 by 0.1593 MCC [0.0952, 0.2267] on Devign and 0.1939 [0.1136, 
 
 | Dataset | Shared τ | P_pre MCC | P_post MCC | ΔMCC P_post − P_pre [95% CI] |
 |---|---:|---:|---:|---:|
-| Devign | 0.53 | 0.2866 | 0.2858 | −0.0008 [−0.0095, 0.0080] |
+| Devign | 0.53 | 0.2866 | 0.2850 | −0.0016 [−0.0107, 0.0075] |
 | ReVeal | 0.20 | 0.3769 | 0.3690 | −0.0078 [−0.0169, −0.0010] |
 
 With separate validation cutoffs, ReVeal’s upper MCC bound rises to 0.0260. At the shared cutoff, its interval lies entirely below zero.
 
-Relative to the H3-B gate on the full test sets, B2 repaired 397 Devign errors and 164 ReVeal errors, while introducing 718 and 875 errors, respectively. The 97.5th percentiles of repairs by the matched random expert were 465.05 and 176.15. Always-negative and always-positive experts on Devign repaired 764 and 257 cases and harmed 998 and 713, respectively. On ReVeal the corresponding repair/harm counts were 201/116 and 114/1,843. The oracle that selects a correct decision when either model is right attained 77.16% and 93.36% accuracy, against gate accuracies of 62.63% and 86.15%.
+Relative to the H3-B gate on the full test sets, B2 repaired 400 Devign errors and 164 ReVeal errors, while introducing 716 and 875 errors, respectively. The registered 95th percentiles of repairs by the matched random expert were 464.0 and 173.3, so neither repair count exceeded the random reference. Always-negative and always-positive experts on Devign repaired 764 and 257 cases and harmed 998 and 713, respectively. On ReVeal the corresponding repair/harm counts were 201/116 and 114/1,843. The oracle that selects a correct decision when either model is right attained 77.27% and 93.36% accuracy, against gate accuracies of 62.63% and 86.15%.
 
-At a 10% query budget, the benefit router changed balanced accuracy relative to random routing by +0.0204 [0.0138, 0.0270] on Devign and −0.0487 [−0.0748, −0.0249] on ReVeal. Only ReVeal met the H5.3 criteria for ruling out a benefit from routing. Appendix C reports the other budgets.
+At a 10% query budget, the benefit router changed balanced accuracy relative to random routing by +0.0195 [0.0129, 0.0262] on Devign and −0.0487 [−0.0748, −0.0249] on ReVeal. Only ReVeal met the H5.3 criteria for ruling out a benefit from routing. Appendix C reports the other budgets.
 
 ### 4.6 Retrieval relevance and errors (RQ6)
 
@@ -240,8 +241,8 @@ The exploratory B3 configuration used one fixed demonstration pair per dataset. 
 | Dataset | Budget | Queries | Benefit BA | Random BA (mean) | Benefit repairs / harms |
 |---|---:|---:|---:|---:|---:|
 | Devign | 5% | 137 | 0.6448 | 0.6336 | 34 / 15 |
-| Devign | 10% | 274 | 0.6482 | 0.6279 | 55 / 25 |
-| Devign | 25% | 683 | 0.6444 | 0.6104 | 128 / 97 |
+| Devign | 10% | 274 | 0.6475 | 0.6280 | 54 / 26 |
+| Devign | 25% | 683 | 0.6444 | 0.6109 | 127 / 96 |
 | ReVeal | 5% | 114 | 0.6643 | 0.6943 | 47 / 24 |
 | ReVeal | 10% | 228 | 0.6402 | 0.6888 | 68 / 41 |
 | ReVeal | 25% | 569 | 0.6065 | 0.6651 | 85 / 93 |
@@ -267,6 +268,7 @@ On dev-100, the Devign positive prediction rate rose from 29% to 66% in the cont
 - [Option 1 unified proposal](https://github.com/kazunguyen/GRACE-summary/blob/main/docs/20261111/Option1-De_cuong_nghien_cuu_GRACE_hop_nhat.docx), [shortened roadmap](https://github.com/kazunguyen/GRACE-summary/blob/main/docs/20261111/Option1-Danh_gia_tien_do_va_lo_trinh_GRACE_2026-11-11.docx) and [registration text in the repository](https://github.com/kazunguyen/GRACE-summary/blob/28405417703f24c594045074bdbe57b8c11a2d5e/preregistration_en.md).
 - Tables A–C. [Registered kit CSVs](https://github.com/kazunguyen/GRACE-summary/tree/main/%5BOfficial%5D-Paper/evidence/tables_prereg), [retrospective kit CSVs](https://github.com/kazunguyen/GRACE-summary/tree/main/%5BOfficial%5D-Paper/evidence/tables_corrected), [full PA1 contrasts](https://github.com/kazunguyen/GRACE-summary/blob/28405417703f24c594045074bdbe57b8c11a2d5e/Runs-management/analysis_pa1_20261111/full_tables/contrasts.csv) and [12 November metric report](https://github.com/kazunguyen/GRACE-summary/blob/28405417703f24c594045074bdbe57b8c11a2d5e/worklogs/2026-11-12_bao_cao_metric_cac_arm_hoan_tat.md). H3.1c in the kit CSVs is the exploratory B1-H2 contrast.
 - Paper Table C uses the full and locked_B2 rows from the [PA1 label sensitivity ledger](https://github.com/kazunguyen/GRACE-summary/blob/28405417703f24c594045074bdbe57b8c11a2d5e/Runs-management/analysis_pa1_20261111/full_tables/sensitivity.csv). Kit Table C uses the common 0.5 cutoff.
-- Table D and routing. [Shared-threshold analysis](https://github.com/kazunguyen/GRACE-summary/blob/main/%5BOfficial%5D-Paper/evidence/h52_shared_threshold.json) and [metric report §1.5](https://github.com/kazunguyen/GRACE-summary/blob/28405417703f24c594045074bdbe57b8c11a2d5e/worklogs/2026-11-12_bao_cao_metric_cac_arm_hoan_tat.md#L194).
+- Table D, repair/harm, routing and Appendix C use Step 6 with the canonical B2 scores (after the 66-row donor rerun). [Shared-threshold analysis](https://github.com/kazunguyen/GRACE-summary/blob/main/%5BOfficial%5D-Paper/evidence/h52_shared_threshold.json), [Step 6 rerun at commit bc4b745](https://github.com/kazunguyen/GRACE-summary/tree/bc4b745/STEP6_supervised_anchors/runs/complementarity_step6/step6_lock_64fb2c99d904_rerun_canonical_b2_20261125) and the [change log entry of 25 November](https://github.com/kazunguyen/GRACE-summary/blob/bc4b745/CHANGES_AFTER_PREREG.md). Table D: P_post − P_pre at the P_pre validation cutoff. Repair/harm: B2 at 0.5 against the H3-B gate. Routing: benefit router minus the mean of 20 random routers.
+- [Reproduction package](https://github.com/kazunguyen/GRACE-summary/tree/bc4b745/reproduction) rebuilds Tables A–D and the PA1 ledger from the stored scores and checks them against these files.
 - RQ6. [30-case review worklog and decoded A/B summary](https://github.com/kazunguyen/GRACE-summary/blob/28405417703f24c594045074bdbe57b8c11a2d5e/worklogs/2026-11-12_step8_cham_mu_30_ca.md).
 - [Readback after validation completion](https://github.com/kazunguyen/GRACE-summary/blob/main/worklogs/2026-11-13_pa1_bo_sung_validation_va_doi_chieu_bang.md) and [independent audit](https://github.com/kazunguyen/GRACE-summary/blob/28405417703f24c594045074bdbe57b8c11a2d5e/worklogs/2026-11-13_pa1_doi_soat_doc_lap_le_anh_duy.md). The audit distinguishes the confidence intervals Duy recomputed from those checked against existing outputs.
