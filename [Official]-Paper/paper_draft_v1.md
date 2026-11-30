@@ -96,7 +96,7 @@ We inspected Tier 1 test metrics on both benchmarks before registration. In run 
 
 The AUROC intervals rule out a gain of 0.02 for B2 over B0 on both benchmarks. The differences were −0.0100 [−0.0280, 0.0078] on Devign and −0.0079 [−0.0357, 0.0183] on ReVeal (95% CIs). Under the registered thresholds, Devign’s MCC interval still allows a gain of 0.03. ReVeal’s interval rules it out. Under the retrospective thresholds, both MCC intervals rule out that gain.
 
-**Table A. Selected test metrics, seed 42 for fitted and prompted arms.** MCC uses the cutoff in parentheses. B0/B1 use the retrospective cutoffs, and B2 and SUP-LR use their validation locks. The F1 column uses the common 0.5 rule. ALL-0 always predicts negative, ALL-1 always predicts positive, and RAND(p) predicts positive with probability equal to the test prevalence. Dashes indicate that the export does not report the corresponding metric.
+**Table A. Selected test metrics, seed 42 for fitted and prompted arms.** MCC uses the cutoff in parentheses. B0/B1 use the retrospective cutoffs, and B2 and SUP-LR use their validation locks. The F1 column uses the common 0.5 rule. ALL-0 always predicts negative, ALL-1 always predicts positive, and RAND(p) predicts positive with probability equal to the test prevalence. Dashes indicate that the export does not report the corresponding metric. *Source:* kit export [`tables_corrected/table_A_metrics.csv`](https://github.com/kazunguyen/GRACE-summary/blob/bc4b745/%5BOfficial%5D-Paper/evidence/tables_corrected/table_A_metrics.csv) at commit bc4b745, columns `auroc`, `auprc`, `mcc@tau` with `tau*`, and `f1@0.5`. The registered B0/B1 values below come from the same file in [`tables_prereg/`](https://github.com/kazunguyen/GRACE-summary/blob/bc4b745/%5BOfficial%5D-Paper/evidence/tables_prereg/table_A_metrics.csv).
 
 | Arm | Devign AUROC | Devign AUPRC | Devign MCC (τ) | Devign F1 @ 0.5 | ReVeal AUROC | ReVeal AUPRC | ReVeal MCC (τ) | ReVeal F1 @ 0.5 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -110,7 +110,7 @@ The AUROC intervals rule out a gain of 0.02 for B2 over B0 on both benchmarks. T
 
 **B0 and B1 MCC at the registered thresholds.** Devign: B0 0.0292 (τ = 0.08), B1 0.0641 (τ = 0.88). ReVeal: B0 0.0856 (τ = 0.44), B1 0.0532 (τ = 0.74). Table A above uses the retrospective thresholds for B0/B1.
 
-**Table B. Selected paired test contrasts.** Values are differences in the stated direction with 95% paired cluster bootstrap intervals and the ledger verdict at the specified margin δ. The MCC rows also show raw two-sided McNemar p and PA1 Holm-adjusted p. For comparisons that keep their cutoffs under both policies, we show the Holm value from the retrospective family. AUROC uses continuous scores. No bootstrap draw degenerated for the rows shown.
+**Table B. Selected paired test contrasts.** Values are differences in the stated direction with 95% paired cluster bootstrap intervals and the ledger verdict at the specified margin δ. The MCC rows also show raw two-sided McNemar p and PA1 Holm-adjusted p. For comparisons that keep their cutoffs under both policies, we show the Holm value from the retrospective family. AUROC uses continuous scores. No bootstrap draw degenerated for the rows shown. *Direction:* Δ is the first arm minus the second, as written in the Contrast column. *Cutoffs:* “registered” and “retrospective” are the two B0/B1 threshold sets; “locked” is each arm’s validation cutoff, applied unchanged on test; AUROC needs no cutoff. *Holm:* column `mcnemar_p_holm_available_*`, adjusting 22 MCC comparisons (11 per dataset) within each threshold policy. *Source:* [PA1 ledger `contrasts.csv`](https://github.com/kazunguyen/GRACE-summary/blob/bc4b745/Runs-management/analysis_pa1_20261111/full_tables/contrasts.csv) at commit bc4b745, rows with partition `full` and seed 42; the ledger stores Δ as `arm_b − arm_a`.
 
 | Contrast | Metric and policy | Devign Δ [95% CI] and verdict | Devign raw / Holm p | ReVeal Δ [95% CI] and verdict | ReVeal raw / Holm p |
 |---|---|---|---:|---|---:|
@@ -142,7 +142,7 @@ B2 MCC was below 0.15 on both test sets. On Devign, B2 reached an F1 of 0.5592 a
 
 At the locked B2 cutoffs, flipping the demonstration label produced net sensitivities of 20.28 percentage points [18.75, 21.76] on Devign and 10.69 [9.15, 12.25] on ReVeal (95% CIs). The flip changed 554 and 243 predictions, respectively. Repeating B2 changed none of the 5,006 predictions. Devign’s interval lies above the specified 15-point threshold, and ReVeal’s lies below it.
 
-**Table C. Demonstration label sensitivity at the locked B2 thresholds.** The CI is for the net percentage-point change, obtained by subtracting the repeat change rate from the flip change rate.
+**Table C. Demonstration label sensitivity at the locked B2 thresholds.** The CI is for the net percentage-point change, obtained by subtracting the repeat change rate from the flip change rate. *Cutoff:* the B2 validation lock, which B2-flip and B2-rep inherit; a change is a prediction that differs from B2 at that cutoff. *Source:* [PA1 ledger `sensitivity.csv`](https://github.com/kazunguyen/GRACE-summary/blob/bc4b745/Runs-management/analysis_pa1_20261111/full_tables/sensitivity.csv) at commit bc4b745, rows with partition `full` and mode `locked_B2`. The kit’s `table_C_sensitivity.csv` uses the common 0.5 cutoff instead and gives different counts.
 
 | Dataset | N | B2 threshold | Flip changes | Repeat changes | Net percentage points [95% CI] |
 |---|---:|---:|---:|---:|---:|
@@ -153,7 +153,7 @@ For B2−B2-rand and B2-nolabel−B1, both datasets had AUROC upper bounds below
 
 ### 4.3 Graph effects (RQ3)
 
-Adding the graph to B0 changed AUROC by −0.0070 [−0.0197, 0.0057] on Devign and +0.0101 [−0.0092, 0.0287] on ReVeal (95% CIs), ruling out a 0.02 gain on Devign only. The B1−B1-shuf contrast led to the same decision on both datasets (Table B). B1-full reached AUROC of 0.5311 on Devign and 0.5782 on ReVeal, compared with 0.5335 and 0.5841 for B1. The B1-full renderer history limits how much of this difference we can attribute to the graph budget. Appendix B reports B1-H2 by evidence availability.
+Adding the graph to B0 changed AUROC by −0.0070 [−0.0197, 0.0057] on Devign and +0.0101 [−0.0092, 0.0287] on ReVeal (95% CIs), ruling out a 0.02 gain on Devign only. The B1−B1-shuf contrast led to the same decision on both datasets (Table B). B1-full reached AUROC of 0.5311 on Devign and 0.5782 on ReVeal, compared with 0.5335 and 0.5841 for B1. The B1-full test run uses the corrected renderer, which reproduces the validation prompts behind its cutoffs (Section 3.5). Because the correction was made after test exposure, we report this comparison descriptively and give no interval. Appendix B reports B1-H2 by evidence availability.
 
 ### 4.4 Ranking and operating points (RQ4)
 
@@ -204,7 +204,7 @@ SUP-LR gives a reference for judging a model that sees only a prompt. The shared
 
 ## 6. Threats to validity
 
-**Internal validity.** We inspected test data before registration. The retrospective B0/B1 correction changes threshold-dependent results, particularly on Devign. ReVeal’s B2-rand runs for seeds 42 and 43 combine two runtime contracts. Seed 44 repeats the contrast under one runtime contract. The B1-full renderer history also limits the graph-budget comparison.
+**Internal validity.** We inspected test data before registration. The retrospective B0/B1 correction changes threshold-dependent results, particularly on Devign. ReVeal’s B2-rand runs for seeds 42 and 43 combine two runtime contracts. Seed 44 repeats the contrast under one runtime contract. We corrected the B1-full test renderer after test exposure. The corrected run matches the validation prompts, but the decision to rerun was made with test results in view, so the graph-budget comparison stays descriptive.
 
 **Construct validity.** Function-level benchmark labels may contain errors or omit context from other functions. Filtering duplicates addresses identifiable training overlap. The common-cutoff positive prediction rate measures how often the model assigns the vulnerable label. The 30-case ratings mostly reflect functional similarity and leave mechanism relevance and label noise for a larger review.
 

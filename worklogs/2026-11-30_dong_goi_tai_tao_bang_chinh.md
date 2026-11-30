@@ -71,7 +71,16 @@ Theo góp ý của thầy ngày 30/11 (mục 2): dùng Step 6 với B2 chuẩn l
 - `[Official]-Paper/evidence/h52_shared_threshold.json`: sinh lại từ `rerun_summary.json` của lượt Step 6 với B2 chuẩn; ghi nguồn, bản bị thay thế và hash đầu vào mới.
 - Mọi số mới lấy từ `STEP6_supervised_anchors/runs/complementarity_step6/step6_lock_64fb2c99d904_rerun_canonical_b2_20261125/`, là kết quả gói tái tạo đã dựng lại trùng byte.
 
-Còn cần:
-- Bảng A–C chưa có chú thích chiều lấy hiệu, ngưỡng và commit nguồn cho từng bảng. Thầy yêu cầu việc này ở mục 2; đặc biệt cần ghi rõ Bảng C dùng ngưỡng B2 đã khóa.
-- Các ý còn lại trong góp ý của thầy cho bản thảo (mục 1 và 3) chưa làm: đặt ngưỡng đăng ký cạnh ngưỡng hồi cứu, giới hạn phát biểu, công trình liên quan, phần Ext20 và phụ lục C2/B1-H2/v5.
-- Thống nhất cách viết về B1-full (§3.5 với §4.3 và §6), việc tồn từ trước.
+## Chú thích nguồn cho Bảng A–C và thống nhất B1-full
+
+- Chú thích Bảng A, B, C ở cả hai bản có thêm chiều lấy hiệu, ngưỡng và tệp nguồn tại commit `bc4b745`:
+  - Bảng A: `tables_corrected/table_A_metrics.csv` (cột `auroc`, `auprc`, `mcc@tau` kèm `tau*`, `f1@0.5`); giá trị B0/B1 theo ngưỡng đăng ký lấy từ `tables_prereg/`.
+  - Bảng B: Δ là nhánh thứ nhất trừ nhánh thứ hai theo cột phép so; sổ PA1 lưu `arm_b − arm_a`. p Holm lấy cột `mcnemar_p_holm_available_*`, họ 22 phép so MCC (11 mỗi bộ dữ liệu) trong từng bộ ngưỡng. Nguồn: `contrasts.csv` của sổ PA1, phân vùng `full`, seed 42.
+  - Bảng C: ngưỡng B2 đã khóa, B2-flip và B2-rep kế thừa. Nguồn: `sensitivity.csv` của sổ PA1, mode `locked_B2`. Ghi rõ `table_C_sensitivity.csv` của kit dùng 0,5 nên cho số khác.
+- B1-full: §4.3 và §6 không còn viết "lịch sử sửa trình dựng prompt giới hạn…". Thay bằng nội dung khớp §3.5: lượt kiểm thử dùng trình dựng đã sửa, khớp prompt xác thực; vì sửa sau khi tiếp xúc tập kiểm thử nên phép so chỉ báo ở mức mô tả, không kèm khoảng tin cậy.
+- Đã kiểm cột Holm và họ 22 phép trực tiếp trên `contrasts.csv`, ví dụ B2 − B0 Devign theo ngưỡng đăng ký: p thô 0,0070, Holm 0,0633, khớp Bảng B.
+
+Còn cần (cần bàn với Dũng vì thay đổi cách viết của bài):
+- Đặt kết quả theo ngưỡng đăng ký cạnh ngưỡng hồi cứu, ghi rõ kết quả nào đã xem trước khi đăng ký OSF.
+- Giới hạn phát biểu ở tiêu đề, tóm tắt, kết luận; viết lại công trình liên quan.
+- Phần Ext20 (thăm dò) và phụ lục C2, B1-H2, v5.

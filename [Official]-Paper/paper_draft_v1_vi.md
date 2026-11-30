@@ -96,7 +96,7 @@ Chúng tôi đã xem các chỉ số kiểm thử của nhóm Tier 1 trên cả 
 
 Khoảng tin cậy của ΔAUROC loại trừ mức tăng 0,02 khi so B2 với B0 trên cả hai bộ dữ liệu. Chênh lệch là −0,0100 [−0,0280; 0,0078] trên Devign và −0,0079 [−0,0357; 0,0183] trên ReVeal (KTC 95%). Với ngưỡng đăng ký, khoảng MCC của Devign vẫn cho phép mức tăng 0,03, còn khoảng của ReVeal loại trừ mức tăng này. Khi dùng ngưỡng hiệu chỉnh hồi cứu, cả hai khoảng MCC đều loại trừ mức tăng đó.
 
-**Bảng A. Chỉ số kiểm thử của một số nhánh, seed 42 cho các mô hình.** MCC dùng ngưỡng ghi trong ngoặc. B0/B1 dùng ngưỡng hồi cứu, B2 và SUP-LR dùng ngưỡng đã khóa trên tập xác thực. Cột F1 dùng quy tắc chung 0,5. ALL-0 luôn dự đoán âm, ALL-1 luôn dự đoán dương, còn RAND(p) dự đoán dương với xác suất bằng tỷ lệ mẫu dương trên tập kiểm thử. Dấu gạch ngang chỉ những chỉ số mà bản xuất để trống.
+**Bảng A. Chỉ số kiểm thử của một số nhánh, seed 42 cho các mô hình.** MCC dùng ngưỡng ghi trong ngoặc. B0/B1 dùng ngưỡng hồi cứu, B2 và SUP-LR dùng ngưỡng đã khóa trên tập xác thực. Cột F1 dùng quy tắc chung 0,5. ALL-0 luôn dự đoán âm, ALL-1 luôn dự đoán dương, còn RAND(p) dự đoán dương với xác suất bằng tỷ lệ mẫu dương trên tập kiểm thử. Dấu gạch ngang chỉ những chỉ số mà bản xuất để trống. *Nguồn:* tệp xuất của kit [`tables_corrected/table_A_metrics.csv`](https://github.com/kazunguyen/GRACE-summary/blob/bc4b745/%5BOfficial%5D-Paper/evidence/tables_corrected/table_A_metrics.csv) tại commit bc4b745, các cột `auroc`, `auprc`, `mcc@tau` kèm `tau*`, và `f1@0.5`. Giá trị B0/B1 theo ngưỡng đăng ký ở đoạn dưới lấy từ tệp cùng tên trong [`tables_prereg/`](https://github.com/kazunguyen/GRACE-summary/blob/bc4b745/%5BOfficial%5D-Paper/evidence/tables_prereg/table_A_metrics.csv).
 
 | Nhánh | Devign AUROC | Devign AUPRC | Devign MCC (τ) | Devign F1 @ 0,5 | ReVeal AUROC | ReVeal AUPRC | ReVeal MCC (τ) | ReVeal F1 @ 0,5 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -110,7 +110,7 @@ Khoảng tin cậy của ΔAUROC loại trừ mức tăng 0,02 khi so B2 với B
 
 **MCC theo ngưỡng đăng ký cho B0 và B1.** Devign: B0 0,0292 (τ = 0,08), B1 0,0641 (τ = 0,88). ReVeal: B0 0,0856 (τ = 0,44), B1 0,0532 (τ = 0,74). Các giá trị B0/B1 trong Bảng A ở trên dùng ngưỡng hồi cứu.
 
-**Bảng B. Một số phép so ghép cặp trên tập kiểm thử.** Bảng ghi chiều chênh lệch, KTC 95% từ bootstrap ghép cặp theo cụm và kết luận của PA1 theo biên δ. Các hàng MCC có p McNemar hai phía và p hiệu chỉnh Holm. Với các cặp dùng cùng ngưỡng ở cả hai bộ, bảng ghi p Holm theo họ hiệu chỉnh hồi cứu. AUROC tính từ điểm liên tục. Các hàng trong bảng có 0 lượt bootstrap suy biến.
+**Bảng B. Một số phép so ghép cặp trên tập kiểm thử.** Bảng ghi chiều chênh lệch, KTC 95% từ bootstrap ghép cặp theo cụm và kết luận của PA1 theo biên δ. Các hàng MCC có p McNemar hai phía và p hiệu chỉnh Holm. Với các cặp dùng cùng ngưỡng ở cả hai bộ, bảng ghi p Holm theo họ hiệu chỉnh hồi cứu. AUROC tính từ điểm liên tục. Các hàng trong bảng có 0 lượt bootstrap suy biến. *Chiều lấy hiệu:* Δ là nhánh thứ nhất trừ nhánh thứ hai, theo đúng thứ tự ghi ở cột phép so. *Ngưỡng:* “đăng ký” và “hồi cứu” là hai bộ ngưỡng của B0/B1; “đã khóa” là ngưỡng xác thực của từng nhánh, giữ nguyên khi chấm kiểm thử; AUROC không cần ngưỡng. *Holm:* cột `mcnemar_p_holm_available_*`, hiệu chỉnh 22 phép so MCC (11 phép mỗi bộ dữ liệu) trong từng bộ ngưỡng. *Nguồn:* [sổ PA1 `contrasts.csv`](https://github.com/kazunguyen/GRACE-summary/blob/bc4b745/Runs-management/analysis_pa1_20261111/full_tables/contrasts.csv) tại commit bc4b745, các dòng phân vùng `full` và seed 42; sổ lưu Δ theo chiều `arm_b − arm_a`.
 
 | Phép so | Chỉ số và ngưỡng | Devign Δ [KTC 95%] và kết luận | Devign p thô / Holm | ReVeal Δ [KTC 95%] và kết luận | ReVeal p thô / Holm |
 |---|---|---|---:|---|---:|
@@ -142,7 +142,7 @@ MCC của B2 thấp hơn 0,15 trên cả hai tập kiểm thử. Trên Devign, F
 
 Ở ngưỡng B2 đã khóa, đảo nhãn ví dụ cho độ nhạy ròng 20,28 điểm phần trăm [18,75; 21,76] trên Devign và 10,69 [9,15; 12,25] trên ReVeal (KTC 95%). Số dự đoán đổi lần lượt là 554 và 243. Chạy lặp B2 không làm đổi dự đoán nào trên 5.006 hàm. Khoảng tin cậy của Devign nằm trên mốc 15 điểm phần trăm, còn khoảng của ReVeal nằm dưới mốc này.
 
-**Bảng C. Độ nhạy với nhãn ví dụ tại ngưỡng B2 đã khóa.** Khoảng tin cậy tính cho thay đổi ròng theo điểm phần trăm, bằng tỷ lệ thay đổi khi đảo nhãn trừ tỷ lệ thay đổi khi chạy lặp.
+**Bảng C. Độ nhạy với nhãn ví dụ tại ngưỡng B2 đã khóa.** Khoảng tin cậy tính cho thay đổi ròng theo điểm phần trăm, bằng tỷ lệ thay đổi khi đảo nhãn trừ tỷ lệ thay đổi khi chạy lặp. *Ngưỡng:* ngưỡng xác thực đã khóa của B2, được B2-flip và B2-rep kế thừa; một thay đổi là một dự đoán khác với dự đoán của B2 tại ngưỡng đó. *Nguồn:* [sổ PA1 `sensitivity.csv`](https://github.com/kazunguyen/GRACE-summary/blob/bc4b745/Runs-management/analysis_pa1_20261111/full_tables/sensitivity.csv) tại commit bc4b745, các dòng phân vùng `full` và mode `locked_B2`. Tệp `table_C_sensitivity.csv` của kit dùng ngưỡng chung 0,5 nên cho số khác.
 
 | Bộ dữ liệu | N | Ngưỡng B2 | Số đổi khi đảo nhãn | Số đổi khi lặp | Điểm phần trăm ròng [KTC 95%] |
 |---|---:|---:|---:|---:|---:|
@@ -153,7 +153,7 @@ Trong hai phép so B2−B2-rand và B2-nolabel−B1, cận trên của KTC cho �
 
 ### 4.3 Tác động của đồ thị (RQ3)
 
-Thêm đồ thị vào B0 làm AUROC thay đổi −0,0070 [−0,0197; 0,0057] trên Devign và +0,0101 [−0,0092; 0,0287] trên ReVeal (KTC 95%). Chỉ Devign loại trừ mức tăng 0,02. Phép so B1−B1-shuf cho cùng kết luận trên từng bộ dữ liệu (Bảng B). B1-full đạt AUROC 0,5311 trên Devign và 0,5782 trên ReVeal, so với 0,5335 và 0,5841 của B1. Do lịch sử sửa trình dựng prompt, khó quy toàn bộ chênh lệch cho ngân sách đồ thị. Phụ lục B trình bày B1-H2 theo nhóm có và thiếu bằng chứng.
+Thêm đồ thị vào B0 làm AUROC thay đổi −0,0070 [−0,0197; 0,0057] trên Devign và +0,0101 [−0,0092; 0,0287] trên ReVeal (KTC 95%). Chỉ Devign loại trừ mức tăng 0,02. Phép so B1−B1-shuf cho cùng kết luận trên từng bộ dữ liệu (Bảng B). B1-full đạt AUROC 0,5311 trên Devign và 0,5782 trên ReVeal, so với 0,5335 và 0,5841 của B1. Lượt kiểm thử B1-full dùng trình dựng prompt đã sửa, tái tạo đúng các prompt xác thực dùng để chọn ngưỡng (Mục 3.5). Vì việc sửa diễn ra sau khi đã tiếp xúc tập kiểm thử, phép so này chỉ được báo cáo ở mức mô tả, không kèm khoảng tin cậy. Phụ lục B trình bày B1-H2 theo nhóm có và thiếu bằng chứng.
 
 ### 4.4 Xếp hạng và điểm hoạt động (RQ4)
 
@@ -204,7 +204,7 @@ SUP-LR là mốc để đánh giá bộ dự đoán chỉ dùng prompt. Phép so
 
 ## 6. Các đe dọa đến tính hợp lệ
 
-**Tính hợp lệ nội tại.** Nhóm đã xem kết quả kiểm thử trước khi đăng ký. Việc hiệu chỉnh hồi cứu B0/B1 làm đổi kết quả phụ thuộc ngưỡng, nhất là trên Devign. B2-rand trên ReVeal ở seed 42 và 43 gộp dữ liệu từ hai cấu hình môi trường chạy. Seed 44 lặp phép so với một cấu hình duy nhất. Lịch sử sửa trình dựng prompt cũng giới hạn cách diễn giải phép so ngân sách đồ thị với B1-full.
+**Tính hợp lệ nội tại.** Nhóm đã xem kết quả kiểm thử trước khi đăng ký. Việc hiệu chỉnh hồi cứu B0/B1 làm đổi kết quả phụ thuộc ngưỡng, nhất là trên Devign. B2-rand trên ReVeal ở seed 42 và 43 gộp dữ liệu từ hai cấu hình môi trường chạy. Seed 44 lặp phép so với một cấu hình duy nhất. Trình dựng prompt cho lượt kiểm thử B1-full được sửa sau khi đã tiếp xúc tập kiểm thử. Lượt chạy đã sửa khớp với các prompt xác thực, nhưng quyết định chạy lại được đưa ra khi đã thấy kết quả kiểm thử, nên phép so ngân sách đồ thị chỉ ở mức mô tả.
 
 **Tính hợp lệ của phép đo.** Nhãn ở cấp hàm có thể sai hoặc bỏ sót ngữ cảnh từ các hàm khác. Phép lọc trùng lặp xử lý các trường hợp chồng lặp với tập huấn luyện đã nhận diện được. Tỷ lệ dự đoán dương tại ngưỡng chung cho biết mô hình gán nhãn có lỗ hổng thường xuyên đến mức nào. Chấm thăm dò 30 ca chủ yếu phản ánh sự tương đồng về chức năng. Độ liên quan về cơ chế và nhiễu nhãn cần một đợt rà soát lớn hơn.
 
