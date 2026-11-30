@@ -38,6 +38,7 @@ Xử lý các điểm còn mở trong [rà soát gói Option1](2026-11-16_ra_soa
 ## Lưu ý
 
 - `runs/final/devign/validation/B2/42/records.jsonl` ở máy này là bản ngày 03/11, trùng run3, không phải B2 chuẩn mà import manifest ghi. Không dùng file này.
+  - Cập nhật 30/11: sau khi merge `origin/main` (`f759564`), file này đã được thay bằng bản trong git; score trùng B2 chuẩn 2.732/2.732 (khác bản cũ đúng 28 dòng donor). ReVeal validation và test B2 công khai cũng trùng B2 chuẩn.
 - Bản checkout Windows đổi LF thành CRLF làm lệch hash `step6_lock.json` và script. Cần ghi lại hai file từ blob git (LF) trước khi chạy `step6_complementarity.py`.
 - Máy này không có `campaign_manifest.json`/`h3b_export_manifest.json` và NPZ CodeT5, nên không chạy được `step6_complementarity.py` trọn vẹn; bản chạy lại dựa trên joined CSV và `xpre` của lock.
 - Chưa sửa số trong bản nháp: bản nháp đang chờ thầy duyệt.
