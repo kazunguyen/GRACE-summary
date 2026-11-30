@@ -1,0 +1,59 @@
+# Đóng gói tái tạo các bảng chính từ điểm đã lưu (30/11/2026)
+
+Thực hiện sản phẩm thứ hai trong góp ý của thầy ngày 30/11: gói mã và dữ liệu, kèm hướng dẫn tái tạo các bảng chính từ điểm đã lưu. Nhánh `docs/phase1-consolidation-20261125`. Không chạy inference, không dùng GPU.
+
+## Đã làm
+
+- **Đồng bộ code:**
+  - Fetch lúc sáng: merge `origin/main` `f759564` (Dũng công bố records validation và records test đã bỏ nhãn). Không có xung đột.
+  - Kiểm sau merge: B2 validation và test trùng điểm B2 chuẩn từng mẫu. File `runs/final/devign/validation/B2/42/records.jsonl` cũ trên máy này (bản 03/11, lệch 28 dòng donor) đã được thay. 3 bộ test bắt buộc 37/37 đạt.
+  - Fetch lại trước khi đóng gói: không có commit mới.
+  - Nhánh `origin/codex/ext20-source-links-20261126` (mã Ext20) chưa merge, vì Ext20 làm sau mốc duyệt nội bộ theo góp ý của thầy.
+- **Gói `reproduction/`:**
+  - `reproduce_main_tables.py`: chạy 5 bước, mỗi bước một tiến trình riêng, ghi log và báo cáo PASS/FAIL.
+    1. *inputs*: kiểm hash kit v1.2, 30 file nguồn test và 30 file records validation đã commit, so với `runs/final/source_inventory.json`.
+    2. *import*: chuẩn hóa records test bằng `import_records.py` của kit, ghép records validation, rồi so 60 file `records.jsonl` với inventory.
+    3. *tables*: chạy `evaluate_final` của kit cho Bảng A/B/C với hai bộ ngưỡng, so từng byte với `[Official]-Paper/evidence/tables_*/`.
+    4. *step6*: chạy Step 6 với B2 chuẩn qua `rerun_step6_canonical_b2.py` (không sửa script, chỉ đổi thư mục ghi), so với lượt chạy ngày 25/11 đã commit.
+    5. *pa1*: dựng lại sổ PA1 bản 11/11 làm đối chứng, rồi dựng bản dùng Step 6 với B2 chuẩn và liệt kê từng ô thay đổi.
+  - `_step6_canonical.py`, `_pa1_canonical.py`: hai script bọc. Bản PA1 chỉ thay hàm nạp điểm P_pre/P_post; mọi đầu vào và đoạn mã khác của `recompute.py` giữ nguyên.
+  - `requirements.txt`: numpy 2.1.3, scipy 1.15.3, scikit-learn 1.5.2, PyYAML 6.0.2, matplotlib 3.10.1. Đã kiểm với Python 3.12.4 trên Windows 11.
+  - `README.md`: phạm vi, đầu vào, cách chạy, thời gian, lưu ý.
+  - Cách chạy: `pip install -r reproduction/requirements.txt` rồi `python reproduction/reproduce_main_tables.py`. Kết quả ghi vào `runs/reproduce/`.
+
+- Ghi mục 30/11 vào `CHANGES_AFTER_PREREG.md`: sổ PA1 tính lại với Step 6 B2 chuẩn.
+
+## Kết quả
+
+Lượt chạy đầy đủ trên máy Windows 11, Python 3.12.4, tổng 50 phút: **đạt 27/27 phép kiểm**. Báo cáo: [`reproduction/evidence_20261130/REPRODUCTION_REPORT.md`](../reproduction/evidence_20261130/REPRODUCTION_REPORT.md).
+
+| Bước | Kết quả |
+|---|---|
+| Đầu vào | Hash kit v1.2 khớp; 30/30 nguồn test và 30/30 records validation khớp inventory |
+| Nhập records | 60/60 file `records.jsonl` khớp `records_sha256` của inventory |
+| Bảng A/B/C, ngưỡng đăng ký | 3/3 CSV trùng byte với `[Official]-Paper/evidence/tables_prereg/` (15,5 phút) |
+| Bảng A/B/C, ngưỡng hiệu chỉnh | 3/3 CSV trùng byte với `[Official]-Paper/evidence/tables_corrected/` (17,5 phút) |
+| Step 6 với B2 chuẩn | `complementarity_step6.json` và 2 joined CSV của mỗi dataset trùng lượt 25/11 (14,5 phút). Bảng D: Devign ΔMCC −0,0016 [−0,0107; 0,0075], ReVeal −0,0078 [−0,0169; −0,0010]. Số ca sửa lỗi Devign 400 ≤ phân vị 95 là 464,0; ReVeal 164 ≤ 173,3 |
+| Sổ PA1 đối chứng | `contrasts.csv` và `sensitivity.csv` trùng byte sổ 11/11 |
+| Sổ PA1 với Step 6 B2 chuẩn | Cùng 132 dòng; chỉ đổi 18 ô của dòng P-PRE/P-POST Devign; `sensitivity.csv` không đổi; không phán quyết nào đổi |
+
+Lưu vào git: báo cáo lượt chạy, sổ PA1 bản B2 chuẩn và danh sách ô thay đổi, trong `reproduction/evidence_20261130/`.
+
+## Lưu ý
+
+- **Records gốc dùng CRLF.** Các file `records.jsonl` do lượt nhập ngày 13/11 sinh ra trên Windows có kết thúc dòng CRLF, kể cả bản trong git; hash trong inventory là hash của bản CRLF. Script chấp nhận cả bản LF lẫn CRLF, vì nội dung giống nhau.
+- **Một số nguồn validation chỉ có trên máy Dũng.** 17 file nguồn validation trong inventory (đường dẫn `../GRACE-summary-baseline-unified/...` và một số thư mục `output/`) không có trong git. Gói dùng records validation đã commit ngày 29/11, trùng hash với inventory. Ngưỡng là các file đã khóa, nên bước bảng không cần validation.
+- **Records công khai không dùng được ở đây.** `runs/public_redacted/` đã bỏ nhãn nên không dựng được bảng; gói đọc records nguồn có nhãn trong git.
+- **Bảng C trong bài khác Bảng C của kit.** Kit dùng ngưỡng 0,5. Bài dùng `sensitivity.csv` của sổ PA1, dòng `mode = locked_B2`, ngưỡng B2 đã khóa: Devign τ = 0,70, ReVeal τ = 0,12.
+- **Ảnh hưởng của B2 chuẩn lên sổ PA1.** Chỉ đổi các dòng P_pre/P_post của Devign, tính tại ngưỡng riêng của từng mô hình:
+  - MCC full: −0,0015 [−0,0122; 0,0093] thành −0,0039 [−0,0149; 0,0073]; McNemar p thành 0,78.
+  - AUROC full: −0,0016 thành −0,0015.
+  - Không phán quyết nào đổi; các p Holm khác giữ nguyên.
+  - Bản thảo chỉ trích số ReVeal của nhóm này (cận trên 0,0260), và số ReVeal không đổi. Vì vậy phần cần sửa trong bài vẫn là Bảng D, §4.5 và phụ lục định tuyến như thầy đã nêu.
+- Hình trong bài được vẽ bằng notebook `[Official]-Paper/figures/generating-figures/generate_figures_wsl.ipynb`; gói chỉ sinh hình mặc định của kit và không so phần hình.
+
+## Còn cần
+
+- Teammate chạy lại gói trên một máy khác (WSL hoặc Linux) để xác nhận độc lập.
+- Sau khi cập nhật số trong bản thảo: ghi commit cố định của gói vào chú thích từng bảng, theo yêu cầu của thầy.
+- Bổ sung vào gói khi có: mã SRC-34 và lượt chạy Ext20 ngày 28/11 (phần Dũng); phép đối chứng 47 với 149 đặc trưng nếu làm.
