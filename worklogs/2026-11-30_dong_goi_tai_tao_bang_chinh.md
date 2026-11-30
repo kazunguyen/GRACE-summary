@@ -80,7 +80,27 @@ Theo góp ý của thầy ngày 30/11 (mục 2): dùng Step 6 với B2 chuẩn l
 - B1-full: §4.3 và §6 không còn viết "lịch sử sửa trình dựng prompt giới hạn…". Thay bằng nội dung khớp §3.5: lượt kiểm thử dùng trình dựng đã sửa, khớp prompt xác thực; vì sửa sau khi tiếp xúc tập kiểm thử nên phép so chỉ báo ở mức mô tả, không kèm khoảng tin cậy.
 - Đã kiểm cột Holm và họ 22 phép trực tiếp trên `contrasts.csv`, ví dụ B2 − B0 Devign theo ngưỡng đăng ký: p thô 0,0070, Holm 0,0633, khớp Bảng B.
 
-Còn cần (cần bàn với Dũng vì thay đổi cách viết của bài):
-- Đặt kết quả theo ngưỡng đăng ký cạnh ngưỡng hồi cứu, ghi rõ kết quả nào đã xem trước khi đăng ký OSF.
-- Giới hạn phát biểu ở tiêu đề, tóm tắt, kết luận; viết lại công trình liên quan.
-- Phần Ext20 (thăm dò) và phụ lục C2, B1-H2, v5.
+## Bản nháp đề xuất cho các ý còn lại của mục 1–2 (chưa sửa bản thảo)
+
+Các ý này đổi cách viết của bài nên **chưa sửa thẳng** `paper_draft_v1*.md`. Đã soạn sẵn đoạn đề xuất tiếng Anh và tiếng Việt trong [`[Official]-Paper/de_xuat_sua_ban_thao_20261130.md`](../%5BOfficial%5D-Paper/de_xuat_sua_ban_thao_20261130.md) để Dũng duyệt từng mục rồi chép vào:
+
+- **1a. Bảng A:** hai cột MCC (ngưỡng đăng ký, ngưỡng hồi cứu) cho mỗi bộ dữ liệu, bỏ đoạn ghi chú dưới bảng.
+- **1b. Bảng B:** thêm cột "đã xem trước khi đăng ký": cả hai nhánh, chỉ B2 hoặc chỉ B1.
+- **1c. Bảng C:** ghi rõ 225/2.732 dự đoán B2-flip Devign lấy từ lượt I-06 trước đăng ký (đã xem nhãn thô).
+- **1d. Đoạn mở đầu §3.5:** liệt kê chính xác những gì đã xem trước đăng ký.
+- **1e. §4.1:** thêm một câu nói B2 − B0 là phân tích trên dữ liệu đã có.
+- **2a. Tiêu đề:** hai phương án, đề xuất phương án A dạng câu hỏi xếp hạng theo gợi ý của thầy.
+- **2b. Tóm tắt:** viết lại, thêm câu giới hạn phạm vi và câu về mức tiếp xúc trước đăng ký, đưa kết quả đảo nhãn có đối chứng chạy lặp lên làm trọng tâm.
+- **2c. Đoạn đóng góp ở §1:** ba đóng góp, gồm tái lập, tách nhãn ví dụ bằng đối chứng chạy lặp, tách xếp hạng khỏi kết quả tại ngưỡng.
+- **2d. §2, đoạn 2 và 3:** đặt phép đảo nhãn cạnh Min et al. và Wei et al. (2023), và giải thích vì sao tách AUROC khỏi F1/MCC tại ngưỡng.
+- **2e. §7:** viết lại theo thông điệp thầy muốn khi bảo vệ.
+
+Phát hiện khi soạn: lượt B2-flip I-10 dùng trong bài giữ lại 225 trong 230 dự đoán test Devign của lượt I-06 trước đăng ký (đã xem nhãn thô), chỉ chạy lại 5. Bản thảo hiện mới ghi "đã xem 230 nhãn thô", chưa nói phần lớn số đó vẫn nằm trong kết quả. Mục 1c và 1d sửa điểm này. Nguồn: `Runs-management/RUNS.md`, dòng I-06 và I-10.
+
+Lưu ý khi duyệt:
+- Trích dẫn mới Wei et al. (2023), arXiv 2303.03846, cần kiểm lại thông tin trước khi nộp.
+- Đoạn đề xuất không thêm số mới; bảng cuối file đề xuất ghi nguồn của từng số.
+
+Còn cần:
+- Dũng duyệt file đề xuất rồi đưa vào hai bản thảo.
+- Phần Ext20 (thăm dò) và phụ lục C2, B1-H2, v5, cũng thuộc phần Dũng.
