@@ -1,9 +1,12 @@
 """Direction of prediction changes when the demonstration label is flipped (B2 vs B2-flip).
 
-Exploratory, post hoc analysis (added 2026-12-01). Inputs are all in git:
+Exploratory, post hoc analysis (added 2026-12-01). Inputs:
   * test records named in runs/final/<ds>/test/<arm>/42/import_manifest.json
-    (B1, B2, B2-flip, B2-rep, B2-nolabel, B2-labelonly; seed 42),
-  * demonstration labels and code from data/specs/<ds>_test_15arms.jsonl,
+    (B1, B2, B2-flip, B2-rep, B2-nolabel, B2-labelonly; seed 42), in git,
+  * demonstration labels and code from the frozen specs data/specs/<ds>_test_15arms.jsonl.
+    These files are NOT in git (about 0.5 GB each); their SHA-256 is checked against
+    11_Arm_B1H2_Evidence/kaggle_b1h2_test_20261106/delivery_manifest.json (test_specs_sha256),
+and, in git,
   * cluster ids from runs/final/groups.csv (commit_id for Devign, file_hash for ReVeal),
   * the locked B2 cutoff from configs/thresholds.prereg.json (B2-flip and B2-rep inherit it).
 No model is called and no threshold is tuned.
@@ -31,6 +34,10 @@ SEED = 20261117
 B = 5000
 REGISTRATION_UTC = "2026-11-03T16:13:00"  # OSF registration, 23:13 Asia/Bangkok
 SIM_BINS = [(0.0, 0.5), (0.5, 0.8), (0.8, 0.95), (0.95, 1.0001)]
+SPEC_SHA256 = {  # from 11_Arm_B1H2_Evidence/kaggle_b1h2_test_20261106/delivery_manifest.json
+    "devign": "d50f9742505cd29af343c5c59d12c648c408c67d874d968e80c606260757703e",
+    "reveal": "5387b5f3a1865766982e0e4c8f935834acf3c2726a531ac966f3d65d1d85233c",
+}
 
 
 def sha_variants(raw: bytes) -> set[str]:
@@ -105,7 +112,11 @@ def build_rows(ds: str, tau: float, groups: dict) -> tuple[list[dict], dict]:
     for a in ARMS:
         arms[a], prov[a] = load_arm(ds, a)
     spec = {}
-    for line in (ROOT / "data" / "specs" / f"{ds}_test_15arms.jsonl").read_text(encoding="utf-8").splitlines():
+    spec_raw = (ROOT / "data" / "specs" / f"{ds}_test_15arms.jsonl").read_bytes()
+    if SPEC_SHA256[ds] not in sha_variants(spec_raw):
+        raise SystemExit(f"spec hash mismatch: {ds}")
+    prov["spec_sha256"] = SPEC_SHA256[ds]
+    for line in spec_raw.decode("utf-8").splitlines():
         r = json.loads(line)
         spec[r["id"]] = r
     ids = sorted(spec)

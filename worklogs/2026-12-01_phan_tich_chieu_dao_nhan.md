@@ -55,3 +55,9 @@
 
 - **Dũng:** quyết định có đưa mục này vào chương kết quả của luận văn không. Gợi ý đặt ngay sau Bảng C. Có thể thêm một hình E theo nhóm Jaccard.
 - **Phía tạp chí** (chưa làm): mục phương pháp đầy đủ, threats to validity, related work và data availability. Các mục này sẽ nằm trong file đề xuất riêng cho tạp chí.
+
+## Bổ sung cùng ngày: file spec không nằm trong git
+
+- `data/specs/*_test_15arms.jsonl` chỉ có trên máy nhóm, do dung lượng lớn.
+- Script nay kiểm SHA-256 của hai file này với `test_specs_sha256` trong `11_Arm_B1H2_Evidence/kaggle_b1h2_test_20261106/delivery_manifest.json`.
+- Chạy lại cho kết quả giống hệt. Chi tiết trong `worklogs/2026-12-01_de_xuat_tap_chi_phuong_phap_threats_related_data.md`.

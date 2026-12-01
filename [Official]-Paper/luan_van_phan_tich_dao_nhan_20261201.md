@@ -25,6 +25,7 @@ Bảng C của bản thảo cho biết đảo nhãn ví dụ làm đổi 554 d�
 
 **Ví dụ và nhãn ví dụ:**
 - Lấy từ `data/specs/<ds>_test_15arms.jsonl`. Mỗi hàm có đúng một ví dụ truy hồi.
+- Hai file spec này quá lớn nên không nằm trong git; người chạy lại cần bản trên máy nhóm. Script kiểm SHA-256 của chúng với `test_specs_sha256` trong `11_Arm_B1H2_Evidence/kaggle_b1h2_test_20261106/delivery_manifest.json`.
 - B2 hiển thị nhãn thật của ví dụ, B2-flip hiển thị nhãn ngược. Cả hai dùng cùng ví dụ và cùng câu dẫn "The following is an example, and it is {Vulnerable | Non-vulnerable}.".
 - B2-nolabel dùng cùng ví dụ nhưng đổi câu dẫn thành "The following is a related example.".
 - B2-labelonly thay đoạn mã ví dụ bằng câu "A function similar to the one above was labelled {…}.".
