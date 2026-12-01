@@ -2,7 +2,7 @@
 
 ## Tóm tắt
 
-Chúng tôi tái lập GRACE, phương pháp đưa đồ thị chương trình và ví dụ truy hồi vào mô hình ngôn ngữ để phát hiện lỗ hổng ở cấp hàm. Thí nghiệm dùng Qwen3-Coder-30B-A3B-Instruct đã lượng tử hóa trên hai tập kiểm thử chính thức gồm 2.732 hàm Devign và 2.274 hàm ReVeal. So với prompt chỉ có mã nguồn, khi thêm đồ thị và một ví dụ truy hồi, AUROC thay đổi −0,0100 (KTC 95% [−0,0280; 0,0078]) trên Devign và −0,0079 ([−0,0357; 0,0183]) trên ReVeal. Cận trên của cả hai khoảng đều thấp hơn biên cải thiện 0,02. Kết luận về MCC phụ thuộc vào bộ ngưỡng, nhất là trên Devign. Ở ngưỡng B2 đã khóa, độ nhạy ròng khi đảo nhãn ví dụ là 20,28% và 10,69% sau khi trừ tỷ lệ đổi dự đoán khi chạy lặp. Hồi quy logistic trên embedding mã nguồn cố định vượt B2 về MCC, với chênh lệch 0,1593 trên Devign và 0,1939 trên ReVeal. Khi hai mô hình dùng cùng ngưỡng, khoảng tin cậy loại trừ mức tăng MCC 0,02 từ việc bổ sung điểm LLM vào mô hình kết hợp.
+Chúng tôi tái lập GRACE, phương pháp đưa đồ thị chương trình và ví dụ truy hồi vào mô hình ngôn ngữ để phát hiện lỗ hổng ở cấp hàm. Thí nghiệm dùng Qwen3-Coder-30B-A3B-Instruct đã lượng tử hóa trên hai tập kiểm thử chính thức gồm 2.732 hàm Devign và 2.274 hàm ReVeal. So với prompt chỉ có mã nguồn, khi thêm đồ thị và một ví dụ truy hồi, AUROC thay đổi −0,0100 (KTC 95% [−0,0280; 0,0078]) trên Devign và −0,0079 ([−0,0357; 0,0183]) trên ReVeal. Cận trên của cả hai khoảng đều thấp hơn biên cải thiện 0,02. Kết luận về MCC phụ thuộc vào bộ ngưỡng, nhất là trên Devign. Ở ngưỡng B2 đã khóa, độ nhạy ròng khi đảo nhãn ví dụ là 20,28% và 10,69% sau khi trừ tỷ lệ đổi dự đoán khi chạy lặp. Hồi quy logistic trên embedding mã nguồn cố định vượt B2 về MCC, với chênh lệch 0,1425 trên Devign và 0,1752 trên ReVeal; chỉ ước lượng trên ReVeal vượt biên 0,15. Khi hai mô hình dùng cùng ngưỡng, khoảng tin cậy loại trừ mức tăng MCC 0,02 từ việc bổ sung điểm LLM vào mô hình kết hợp.
 
 **Từ khóa:** phát hiện lỗ hổng phần mềm, nghiên cứu tái lập có chẩn đoán, học trong ngữ cảnh, đồ thị chương trình, suy luận chọn lọc
 
@@ -64,7 +64,7 @@ flowchart LR
 
 ### 3.3 Mốc có giám sát và suy luận chọn lọc
 
-SUP-LR dùng hồi quy logistic trên embedding CodeT5 cố định 768 chiều. SUP-MLP dùng cùng embedding với một tầng ẩn 128 nút. SUP-METRIC dùng hồi quy logistic trên 26 chỉ số tĩnh của mã nguồn. Bảng chính báo cáo seed 42, còn hồ sơ tái lập lưu kết quả của seed 43 và 44. ALL-0 và ALL-1 luôn dự đoán một lớp cho mọi hàm. Để đối chiếu số ca sửa đúng, chúng tôi dùng một bộ dự đoán ngẫu nhiên Bernoulli có xác suất dự đoán lớp dương bằng tỷ lệ của LLM.
+SUP-LR dùng hồi quy logistic trên embedding CodeT5 cố định 768 chiều của kho ví dụ đã làm sạch (Mục 3.1), ngưỡng chọn trên tập xác thực. SUP-MLP dùng cùng embedding với một tầng ẩn 128 nút. SUP-METRIC dùng hồi quy logistic trên 26 chỉ số tĩnh của mã nguồn. Bảng chính báo cáo seed 42, còn hồ sơ tái lập lưu kết quả của seed 43 và 44. ALL-0 và ALL-1 luôn dự đoán một lớp cho mọi hàm. Để đối chiếu số ca sửa đúng, chúng tôi dùng một bộ dự đoán ngẫu nhiên Bernoulli có xác suất dự đoán lớp dương bằng tỷ lệ của LLM.
 
 Hai mô hình kết hợp dùng hồi quy logistic với 34 đặc trưng nền và 3 fold phân tầng theo nhóm. P_pre chỉ dùng đặc trưng có sẵn trước khi truy vấn LLM. P_post bổ sung điểm B2, cờ điểm hợp lệ và các tương tác với dự đoán của mô hình nền. Khi điểm LLM không hợp lệ, cả hai phép phân tích dùng quyết định của P_pre. Trong phép so tại ngưỡng chung, chúng tôi chọn ngưỡng từ điểm dự đoán ngoài fold của P_pre trên tập xác thực rồi áp dụng cho cả hai mô hình. Chúng tôi cũng so hai mô hình tại các ngưỡng chọn riêng.
 
@@ -87,7 +87,8 @@ Chúng tôi đã xem các chỉ số kiểm thử của nhóm Tier 1 trên cả 
 | B2-rand ReVeal, seed 42/43 | Mỗi lượt gộp bản ghi từ hai cấu hình môi trường chạy. Cả hai dùng SciPy 1.16.3. Seed 44 dùng một cấu hình cho toàn bộ tập kiểm thử ReVeal và cho cùng kết luận theo biên AUROC. Chưa có phép so cùng ID và prompt giữa hai cấu hình. |
 | B2-nolabel, B2-labelonly và B2-rep trên tập kiểm thử | Đã đối chiếu bản ghi, mô hình, điểm số và log của sáu tiến trình. Bằng chứng về việc nạp các lớp lên GPU và hồ sơ môi trường của chính các tiến trình này còn thiếu. [Kiểm toán môi trường chạy](https://github.com/kazunguyen/GRACE-summary/blob/28405417703f24c594045074bdbe57b8c11a2d5e/Runs-management/runtime_session_reconciliation_20261110/REPORT.md#L9) |
 | Điểm B2 trong Step 6 | Lượt phân tích Step 6 đầu tiên dùng bản ghi B2 từ trước khi sửa kho ví dụ, đợt sửa này thay ví dụ truy hồi của 28 hàm xác thực và 38 hàm kiểm thử Devign. Chúng tôi chạy lại Step 6 với điểm B2 đã sửa. Ước lượng trên Devign đổi ở chữ số thập phân thứ ba, không phán quyết nào đổi; ReVeal không bị ảnh hưởng. Mục 4.5 và Phụ lục C báo cáo lượt chạy lại. Phép kiểm số ca sửa của H5.3 dùng phân vị 95% như bản đăng ký; mã phân tích từng dùng phân vị 97,5%, và tiêu chí đạt ở cả hai mức. [Nhật ký thay đổi](https://github.com/kazunguyen/GRACE-summary/blob/bc4b745/CHANGES_AFTER_PREREG.md) |
-| B1-H2 và nhóm B3 | Các biến thể đồ thị có bằng chứng và cặp tương phản là thăm dò theo Phương án 1. Cấu hình B3 được báo cáo dùng một cặp ví dụ cố định cho mỗi bộ dữ liệu. |
+| Tập huấn luyện của SUP-LR | Mốc SUP-LR đầu tiên được fit trên tập train trước khi làm sạch kho. Chúng tôi fit lại trên kho ví dụ đã làm sạch dùng cho truy hồi, để mốc và prompt dùng cùng dữ liệu huấn luyện, và chọn lại ngưỡng trên tập xác thực (Devign 0,35, ReVeal 0,10). Việc fit lại diễn ra sau khi đã tiếp xúc tập kiểm thử. Trên Devign, ước lượng MCC của SUP-LR − B2 đổi từ 0,1593 thành 0,1425 và không còn đạt biên 0,15; trên ReVeal đổi từ 0,1939 thành 0,1752 và vẫn đạt. Step 6 (Mục 4.5) vẫn dùng đặc trưng của mốc ban đầu. [Nhật ký thay đổi](https://github.com/kazunguyen/GRACE-summary/tree/docs/phase1-consolidation-20261125/reproduction/donor_sup_20261201) |
+| B1-H2 và nhóm B3 | và cặp tương phản là thăm dò theo Phương án 1. Cấu hình B3 được báo cáo dùng một cặp ví dụ cố định cho mỗi bộ dữ liệu. |
 | Phạm vi bài hội thảo | Giai đoạn 2 sẽ đánh giá đầy đủ mức độ liên quan về cơ chế và phân xử nhãn. Đợt chấm A/B 30 ca cung cấp kết quả mô tả. |
 
 ## 4. Kết quả
@@ -106,7 +107,7 @@ Khoảng tin cậy của ΔAUROC loại trừ mức tăng 0,02 khi so B2 với B
 | B0 | 0,5405 | 0,5153 | 0,0922 (0,98) | 0,5042 | 0,5740 | 0,1260 | 0,0874 (0,30) | 0,2019 |
 | B1 | 0,5335 | 0,5023 | 0,0788 (0,98) | 0,4943 | 0,5841 | 0,1238 | 0,0523 (0,63) | 0,1795 |
 | B2 | 0,5305 | 0,4856 | 0,0597 (0,70) | 0,5592 | 0,5662 | 0,1221 | 0,0645 (0,12) | 0,1959 |
-| SUP-LR | 0,6559 | 0,6321 | 0,2190 (0,37) | 0,5434 | 0,7709 | 0,2841 | 0,2584 (0,15) | 0,2323 |
+| SUP-LR | 0,6563 | 0,6332 | 0,2022 (0,35) | 0,5398 | 0,7433 | 0,2679 | 0,2396 (0,10) | 0,2186 |
 
 **MCC theo ngưỡng đăng ký cho B0 và B1.** Devign: B0 0,0292 (τ = 0,08), B1 0,0641 (τ = 0,88). ReVeal: B0 0,0856 (τ = 0,44), B1 0,0532 (τ = 0,74). Các giá trị B0/B1 trong Bảng A ở trên dùng ngưỡng hồi cứu.
 
@@ -129,7 +130,7 @@ Khoảng tin cậy của ΔAUROC loại trừ mức tăng 0,02 khi so B2 với B
 | B1 − B1-shuf | AUROC | −0,0096 [−0,0233; 0,0041] · Loại trừ mức tăng ≥ δ | — / — | +0,0064 [−0,0161; 0,0296] · Chưa đủ bằng chứng | — / — |
 | B1 − B1-shuf | MCC, đăng ký | −0,0207 [−0,0600; 0,0198] · Loại trừ mức tăng ≥ δ | 0,1303 / 0,6513 | +0,0154 [−0,0220; 0,0547] · Chưa đủ bằng chứng | < 10⁻⁴ / < 10⁻⁴ |
 | B1 − B1-shuf | MCC, hồi cứu | −0,0060 [−0,0426; 0,0322] · Chưa đủ bằng chứng | 0,7263 / 1,0000 | +0,0145 [−0,0250; 0,0559] · Chưa đủ bằng chứng | < 10⁻⁴ / < 10⁻⁴ |
-| SUP-LR − B2 | MCC, ngưỡng khóa | +0,1593 [0,0952; 0,2267] · Mức tăng đạt δ | < 10⁻⁴ / < 10⁻⁴ | +0,1939 [0,1136; 0,2714] · Mức tăng đạt δ | < 10⁻⁴ / < 10⁻⁴ |
+| SUP-LR − B2 | MCC, ngưỡng khóa | +0,1425 [0,0787; 0,2102] · Chưa đủ bằng chứng | < 10⁻⁴ / < 10⁻⁴ | +0,1752 [0,1077; 0,2414] · Mức tăng đạt δ | < 10⁻⁴ / < 10⁻⁴ |
 
 MCC của B2 thấp hơn 0,15 trên cả hai tập kiểm thử. Trên Devign, F1 của B2 là 0,5592 ở ngưỡng chung 0,5 (Bảng A) và 0,5485 ở ngưỡng B2 đã khóa. Mốc luôn dự đoán có lỗ hổng đạt F1 0,6295. Trong phép so chính của bài gốc, Lu và cộng sự báo cáo F1 là 0,6511 trên FFmpeg+Qemu và 0,4313 trên ReVeal. Các số đó đến từ một mô hình và mẫu đánh giá khác. Phép so B2−B0 ở đây dùng cùng mô hình và cùng ID kiểm thử. [Bài báo GRACE gốc](https://doi.org/10.1016/j.jss.2024.112031)
 
@@ -166,7 +167,7 @@ Thêm ví dụ truy hồi làm tăng tỷ lệ dự đoán dương tại ngưỡ
 
 ### 4.5 Mốc có giám sát và giá trị bổ sung (RQ5)
 
-SUP-LR cao hơn B2 0,1593 MCC [0,0952; 0,2267] trên Devign và 0,1939 [0,1136; 0,2714] trên ReVeal (KTC 95%). Cả hai ước lượng điểm đều vượt 0,15 và cả hai khoảng tin cậy nằm trên 0. AUROC của SUP-LR là 0,6559 trên Devign và 0,7709 trên ReVeal. Chỉ ReVeal đạt tiêu chí AUROC riêng là 0,68. Khi thêm điểm B2 vào bộ đặc trưng của P_pre, các khoảng tin cậy tại ngưỡng chung loại trừ mức tăng MCC 0,02 (Bảng D).
+SUP-LR cao hơn B2 0,1425 MCC [0,0787; 0,2102] trên Devign và 0,1752 [0,1077; 0,2414] trên ReVeal (KTC 95%). Cả hai khoảng tin cậy nằm trên 0. Ước lượng trên ReVeal vượt biên 0,15; ước lượng trên Devign thấp hơn biên này, nên phép so trên Devign chưa đủ bằng chứng theo biên 0,15. AUROC của SUP-LR là 0,6563 trên Devign và 0,7433 trên ReVeal. Chỉ ReVeal đạt tiêu chí AUROC riêng là 0,68. Khi thêm điểm B2 vào bộ đặc trưng của P_pre, các khoảng tin cậy tại ngưỡng chung loại trừ mức tăng MCC 0,02 (Bảng D).
 
 **Bảng D. Giá trị của điểm B2 sau truy vấn.** Hai mô hình trong mỗi hàng dùng cùng ngưỡng, được chọn từ dự đoán của P_pre trên tập xác thực.
 

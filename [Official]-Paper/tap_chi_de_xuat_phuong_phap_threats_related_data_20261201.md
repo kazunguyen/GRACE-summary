@@ -119,6 +119,7 @@ Các mục:
 > - We recomputed the B0/B1 thresholds and corrected the B1-full renderer after test exposure. We therefore report both threshold sets and treat the graph-budget comparison as descriptive.
 > - ReVeal B2-rand seeds 42 and 43 combine two runtime contracts; seed 44 repeats the contrast under one contract.
 > - Step 6 was rerun after a donor correction that affected 66 Devign rows. No verdict changed.
+> - We refitted the SUP-LR anchor on the cleaned retrieval bank after test exposure, so that the anchor and the prompts use the same training data. The Devign SUP-LR − B2 estimate fell from 0.1593 to 0.1425 MCC and no longer meets the 0.15 margin; the ReVeal estimate fell from 0.1939 to 0.1752 and still meets it. The Step 6 meta-models still use the original anchor features.
 > - Exploratory analyses, including the direction of label-flip changes, were defined after we had seen the results and carry no multiplicity adjustment.
 >
 > **Construct validity.**
@@ -219,6 +220,7 @@ Các mục:
 > - the threshold files;
 > - the analysis scripts;
 > - a reproduction package that rebuilds Tables A–D and the paired-analysis ledger from stored scores without a GPU, in about 50 minutes on a laptop.
+> - the donor-bank SUP-LR scores and the script that exports them from the supervised pipeline.
 >
 > The frozen prompt specifications and the cleaned retrieval banks are archived at **[DOI dữ liệu]** with SHA-256 manifests. We do not redistribute the model; the checkpoint is identified by repository, revision and file hash. **[Nếu điều khoản dữ liệu không cho phân phối lại mã nguồn: "Because the benchmarks contain third-party source code, we release function identifiers and the scripts that rebuild the specifications from the official Devign and ReVeal releases."]**
 

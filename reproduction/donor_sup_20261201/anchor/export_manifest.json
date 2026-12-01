@@ -1,0 +1,30 @@
+{
+  "source": "Graduation-Project LAVE step 1 (donor-bank SUP fit)",
+  "inputs": {
+    "LAVE/output/sup_predictions/devign/sup_validation.npz": "af5ce31e3c9ce857ed1c7936b7cfc04030a956e667d1fdbe4503c91d0d63028b",
+    "LAVE/output/sup_predictions/devign/sup_test.npz": "c8a6cb31ee6b30180e85dd8e05a1f049b79ec5ee595e2fc7caca91a3823c1d90",
+    "LAVE/output/sup_predictions/reveal/sup_validation.npz": "be8996a3aaa6643b812168cee7366ce5cbfeb2689feb3db96f252131078c4142",
+    "LAVE/output/sup_predictions/reveal/sup_test.npz": "49959fae9af9f7fd3f3d4261cf272bc71b366a236797298598cbcade5dd18974",
+    "GRACE/output/frozen_inputs/inputs.parquet": "192e46245c3427824654dad88a857e504313297e0fec0e9aa1abc989326c9d73"
+  },
+  "datasets": {
+    "devign": {
+      "arm": "SUP-LR",
+      "seed": 42,
+      "tau": 0.35,
+      "mcc_val_at_tau": 0.22391810361833117,
+      "auroc_val": 0.6532459247020719,
+      "n_validation": 2732,
+      "n_test": 2732
+    },
+    "reveal": {
+      "arm": "SUP-LR",
+      "seed": 42,
+      "tau": 0.1,
+      "mcc_val_at_tau": 0.27011323821298644,
+      "auroc_val": 0.7516596265263256,
+      "n_validation": 2273,
+      "n_test": 2274
+    }
+  }
+}
