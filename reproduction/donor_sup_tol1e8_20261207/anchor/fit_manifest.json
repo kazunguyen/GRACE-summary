@@ -1,0 +1,57 @@
+{
+  "fit": "StandardScaler + LogisticRegression(C=1, lbfgs, l2, tol=1e-08, max_iter=100000, random_state=42), donor bank, train-manifest order",
+  "environment": {
+    "python": "3.11.16",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.5.2",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "processor": "x86_64"
+  },
+  "inputs": {
+    "inputs.parquet": "192e46245c3427824654dad88a857e504313297e0fec0e9aa1abc989326c9d73",
+    "donor_bank/freeze_evidence/devign/train_manifest.jsonl": "794ca637911bc3c67f7f9b869f7b9af48781c8e5511b102ffcadafa9bd243cc4",
+    "code_t5/devign/train/vectors.npy": "a29c3d0fc7e6bad3a7c7763389fcb6dd065b1a6a76c443f8776d75d0598dd059",
+    "code_t5/devign/train/manifest.json": "233e9c16bfb70de6c8cd9fc4a191ab653fbe4d3fc506f82d0385e27a3c794bdd",
+    "code_t5/devign/validation/vectors.npy": "8af87a32f1a6d939911f8a8225af4e10537eb818483161deb3acda8248f714c8",
+    "code_t5/devign/validation/manifest.json": "9373f6317af11470beb12bfd1d05db04ceab02ccfe8a50dde8562e8c99f42d5b",
+    "code_t5/devign/test/vectors.npy": "91ee340fb76588957c4239328b34f72817ac71b0b76b146d619934f56e4f1d07",
+    "code_t5/devign/test/manifest.json": "4bdb968f3f4aeb35a64a12dfd9d20e296fb1dc8db0f368fa0a7334b22d2a2496",
+    "donor_bank/freeze_evidence/reveal/train_manifest.jsonl": "166a1b418ec2c5ad50d53ede4b8eac590a1f274294818c0eb7aa5fa44ee18d0b",
+    "code_t5/reveal/train/vectors.npy": "225d6c798a8b12357f5d2cf48fa42186d6e14ed997613b0da099fb7a8a127c18",
+    "code_t5/reveal/train/manifest.json": "ed6094691de1f44e69bb22d60d9097463e6807689938757a4085884805edd1cb",
+    "code_t5/reveal/validation/vectors.npy": "bfc8479762b5f31cb3bad91891c4c63eef21b0d79cb9c1c270e47487904af5f7",
+    "code_t5/reveal/validation/manifest.json": "44de7ed99740250bf2c9391092c49d83db33086b8dfe96bf698162a9de35c933",
+    "code_t5/reveal/test/vectors.npy": "3415da26e5c81a52383d1f22b0d9b765bf7601e9e19c891a68edbd945c8542f3",
+    "code_t5/reveal/test/manifest.json": "e45128310844bc4b0ae4a6ec189dfedfcba33c73d129b9cbeb43b09586fec908"
+  },
+  "datasets": {
+    "devign": {
+      "arm": "SUP-LR",
+      "seed": 42,
+      "tau": 0.36,
+      "mcc_val_at_tau": 0.22266499761182182,
+      "auroc_val": 0.6531965767224761,
+      "n_train": 21691,
+      "train_positives": 9933,
+      "n_iter": 1037,
+      "converged": true,
+      "fit_seconds": 48.6,
+      "n_validation": 2732,
+      "n_test": 2732
+    },
+    "reveal": {
+      "arm": "SUP-LR",
+      "seed": 42,
+      "tau": 0.15,
+      "mcc_val_at_tau": 0.2654710264693986,
+      "auroc_val": 0.7517808092699028,
+      "n_train": 17636,
+      "train_positives": 1522,
+      "n_iter": 860,
+      "converged": true,
+      "fit_seconds": 35.6,
+      "n_validation": 2273,
+      "n_test": 2274
+    }
+  }
+}

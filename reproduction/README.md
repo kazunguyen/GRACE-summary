@@ -12,6 +12,8 @@ Gói này dựng lại các bảng chính của bài GRACE (Option 1) chỉ từ
 | Bảng D, sửa/gây thêm lỗi H5.3, định tuyến (Step 6 với B2 chuẩn) | `STEP6_supervised_anchors/src/rerun_step6_canonical_b2.py` | lượt chạy 25/11 đã commit (trùng byte) |
 | Sổ PA1 với Step 6 B2 chuẩn | sổ PA1, chỉ thay điểm P_pre/P_post bằng bản B2 chuẩn | sổ 11/11; chỉ được đổi các dòng P-PRE/P-POST và p Holm |
 
+SUP-LR dùng trong bài từ 07/12 là bản fit trên donor bank với bộ giải chạy đến hội tụ (`tol=1e-8`); điểm, sổ PA1 và cách chạy lại ở [`donor_sup_tol1e8_20261207/`](donor_sup_tol1e8_20261207/README.md). Hình 1 vẽ lại bằng `reproduction/figures/make_paper_figures.py`.
+
 Bảng độ nhạy S1 (SUP-LR theo tập train × `tol`) và S2 (Step 6 theo pipeline đăng ký, đặt cạnh bản viết lại của luận văn) dựng riêng bằng `reproduction/sensitivity/build_sensitivity_tables.py`; xem [`sensitivity/README.md`](sensitivity/README.md).
 
 Ngoài phạm vi: B3, B3-nodiff, B3-swap, B3-flip (thăm dò), chấm mù 30 ca, Ext20. Hình trong bài vẽ bằng notebook `[Official]-Paper/figures/generating-figures/generate_figures_wsl.ipynb`; script này chỉ sinh hình mặc định của kit.
