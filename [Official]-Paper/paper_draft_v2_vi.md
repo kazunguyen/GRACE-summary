@@ -195,6 +195,25 @@ Cả hai người chấm chọn ví dụ truy hồi B2 ở cả 30 ca thăm dò 
 
 Hai người cùng chọn A ở 15 ca và B ở 15 ca. Họ cũng đồng thuận ở cả tám cột rubric, nhưng cách chấm các cột này phần lớn đi theo lựa chọn cuối. Lý do thường gặp là hai đoạn mã cùng họ hàm, API hoặc mô-đun. Đợt thăm dò chỉ báo kết quả mô tả. Vì tất cả lựa chọn đều nhất trí, không có hai nhóm độ liên quan để ước lượng chênh lệch độ chính xác và khoảng tin cậy. Giai đoạn 2 sẽ đánh giá độ liên quan ở cấp cơ chế, độ chính xác theo nhóm và phân xử nhãn. Một phiếu đã có trên kho mã khi người còn lại chấm xong. Nhật ký của lượt nộp sau ghi rằng người chấm không mở phiếu có trước trong lúc chấm. Giả thuyết H6.1, rằng ví dụ liên quan giúp mô hình phát hiện lỗ hổng chính xác hơn, sẽ được kiểm tra ở giai đoạn sau.
 
+### 4.7 Mở rộng thăm dò: học meta trên độ nhạy với prompt (LAVE so với PQVE)
+
+Bảng D cho thấy riêng một điểm B2 bổ sung ít giá trị cho mô hình nền có giám sát. Câu hỏi tiếp theo là cách điểm của Qwen thay đổi qua nhiều biến thể prompt có chứa thêm thông tin hay không. Chúng tôi fit hai mô hình meta logistic có phạt L2, kiểm định chéo 3 fold theo nhóm, ngưỡng MCC chọn trên điểm out-of-fold của tập xác thực. PQVE (Pre-Query Vulnerability Estimator) dùng 34 đặc trưng nền của P_pre (Mục 3.3), là các đặc trưng có sẵn trước khi truy vấn LLM. LAVE (LLM-Augmented Vulnerability Evaluator) thêm 10 cột điểm Qwen từ 14 lượt gọi prompt cho mỗi hàm, ba tín hiệu dẫn xuất từ điểm B2 và các phép thử của nó, và 102 tích của các tín hiệu này với đặc trưng nền, tổng cộng 149 cột. Các tích tương tác bị phạt nặng gấp mười lần hiệu ứng chính. B1-H2 không nằm trong đầu vào. Phân tích này không được đăng ký trước.
+
+**Bảng E. LAVE so với PQVE trên tập kiểm thử chính thức (thăm dò).** Δ bằng mô hình thứ nhất trừ mô hình thứ hai, kèm KTC 95% từ bootstrap ghép cặp theo cụm (5.000 lượt, seed 20261117; cụm là commit trên Devign, hash tệp nguồn trên ReVeal). MCC của cả hai mô hình dùng ngưỡng xác thực của PQVE. LAVE-47 bỏ 102 tích tương tác, giữ nguyên ID, fold, quy tắc chọn hệ số phạt và ngưỡng. *Nguồn:* lave-vulnerability-detection, commit [95ff19a](https://github.com/HuuHieu03/lave-vulnerability-detection/blob/95ff19a32d6a026312e4a6b75637ca7577857d35/evaluating/results/pen10/summary.md) (`evaluating/results/pen10/summary.md`, lượt chạy của báo cáo 28/11) và commit [6cc1362](https://github.com/HuuHieu03/lave-vulnerability-detection/tree/6cc1362e457479e94dc2de6eb140fdfc5f7feb75/LAVE_Ablations/results/pen10) (`LAVE_Ablations/results/pen10/`).
+
+| Phép so | Bộ dữ liệu | ΔAUROC [KTC 95%] | ΔAP [KTC 95%] | ΔMCC [KTC 95%] |
+|---|---|---|---|---|
+| LAVE − PQVE | Devign | +0,0292 [0,0186; 0,0400] | +0,0294 [0,0149; 0,0439] | +0,0742 [0,0452; 0,1031] |
+| LAVE − PQVE | ReVeal | +0,0324 [0,0123; 0,0527] | +0,1457 [0,0976; 0,1949] | +0,0631 [0,0128; 0,1129] |
+| LAVE − LAVE-47 | Devign | +0,0158 [0,0085; 0,0232] | +0,0126 [0,0017; 0,0237] | +0,0245 [0,0038; 0,0458] |
+| LAVE − LAVE-47 | ReVeal | +0,0201 [0,0053; 0,0361] | +0,0566 [0,0202; 0,0942] | +0,0377 [−0,0000; 0,0750] |
+| LAVE-47 − PQVE | Devign | +0,0134 [0,0051; 0,0217] | +0,0168 [0,0072; 0,0265] | +0,0496 [0,0230; 0,0759] |
+| LAVE-47 − PQVE | ReVeal | +0,0123 [−0,0061; 0,0294] | +0,0890 [0,0563; 0,1218] | +0,0254 [−0,0153; 0,0649] |
+
+Trên Devign, LAVE đạt AUROC 0,7446 và MCC 0,3610 (PQVE: 0,7154 và 0,2868); trên ReVeal, LAVE đạt AUROC 0,8449 và MCC 0,4165 (PQVE: 0,8125 và 0,3534). Cả sáu khoảng tin cậy của LAVE − PQVE đều nằm trên 0. Đối chứng 47 cột tách mức tăng làm hai phần: riêng các hiệu ứng chính đã vượt PQVE trên Devign và về AP trên ReVeal, còn các tích tương tác cho thêm mức tăng AUROC và AP trên cả hai bộ. Kết quả này có thể cùng tồn tại với Bảng D vì hai phân tích dùng đầu vào khác nhau: Step 6 chỉ thêm một điểm B2, còn LAVE dùng nhiều biến thể prompt và tương tác của chúng với đặc trưng nền.
+
+Chúng tôi coi kết quả này là thăm dò vì bốn lý do. Thứ nhất, hai tập kiểm thử đã được xem trong quá trình phát triển các phiên bản trước của phần mở rộng. Thứ hai, LAVE cần 14 lượt gọi Qwen cho mỗi hàm mới. Thứ ba, mức tăng phụ thuộc cấu hình: khi phạt đều mọi cột, LAVE − PQVE là +0,0230 [0,0101; 0,0366] và +0,0244 [0,0020; 0,0475] AUROC, +0,0728 [0,0408; 0,1044] và +0,0672 [0,0140; 0,1180] MCC, còn khoảng AP trên Devign chứa 0 (+0,0162 [−0,0016; 0,0341]). Thứ tư, chưa kiểm tra mức tăng có lặp lại trên dữ liệu độc lập hay không. Một phiên bản đóng băng của phần mở rộng được đăng ký riêng để kiểm định trên bộ dữ liệu mới và với một họ mô hình khác; kết quả sẽ được báo cáo tách khỏi các bảng đã đăng ký của bài này.
+
 ## 5. Thảo luận
 
 B2 dự đoán có lỗ hổng thường xuyên hơn B1 tại ngưỡng chung, dù các khoảng tin cậy ghép cặp của ΔAUROC đều chứa 0. Khi đảo nhãn ví dụ, các dự đoán cũng thay đổi dù mã mục tiêu và mã ví dụ giữ nguyên. Báo cáo AUROC cùng MCC hoặc F1 giúp phân biệt thay đổi về thứ hạng với thay đổi ở một ngưỡng cụ thể.

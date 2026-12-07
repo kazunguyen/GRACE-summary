@@ -1,6 +1,6 @@
 # Bản thảo v2 (nháp, 07/12/2026): thay đổi so với v1 và các điểm chờ duyệt
 
-`paper_draft_v2.md` (EN) và `paper_draft_v2_vi.md` (VI) dựng từ `paper_draft_v1.md` / `_vi.md` (commit `d9a5957`), áp các mục của [`de_xuat_sua_ban_thao_20261130.md`](de_xuat_sua_ban_thao_20261130.md) theo góp ý của thầy ngày 30/11. v1 giữ nguyên để so sánh. Trạng thái: **nháp, chờ Dũng duyệt rồi gửi thầy**.
+`paper_draft_v2.md` (EN) và `paper_draft_v2_vi.md` (VI) dựng từ `paper_draft_v1.md` / `_vi.md` (commit `d9a5957`), áp các mục của [`de_xuat_sua_ban_thao_20261130.md`](de_xuat_sua_ban_thao_20261130.md) theo góp ý của thầy ngày 30/11. v1 giữ nguyên để so sánh. Trạng thái: **Dũng đã duyệt ngày 07/12; chờ thầy duyệt**.
 
 ## Thay đổi
 
@@ -17,17 +17,23 @@
 | Bảng C | Chú thích phần dự đoán B2-flip đã xem (225/2.732 trên Devign) | 1c |
 | §3.5 bảng sai lệch, §4.5 | Báo cáo bản fit SUP-LR đã đăng ký cạnh bản fit lại; dải 0,1425–0,1593 của bốn cách fit trên Devign | Ý 1, gạch đầu dòng 3 (số 0,1593 / 0,1939) |
 | §4.6 | Thêm câu: H6.1 kiểm ở giai đoạn sau | Ý 2, chấm mù 30 ca |
+| §4.7 (mới) | Mục thăm dò ngắn: LAVE (LLM-Augmented Vulnerability Evaluator) so với PQVE (Pre-Query Vulnerability Estimator), số của báo cáo 28/11 (14 lượt gọi Qwen, 149 cột, phạt tích tương tác ×10), Bảng E; kèm đối chứng 47 cột (bỏ 102 tích tương tác) và độ nhạy khi phạt đều; nêu bốn lý do chỉ là thăm dò. Không dùng tên nội bộ Ext20 | Ý 3 của thầy (Ext20 28/11, đối chứng 47/149); tin 01/12; góp ý của Dũng 07/12 |
 | §7 Kết luận | Viết lại, giới hạn ở một checkpoint, một cách dựng prompt, hai bộ dữ liệu | 2e; ý 1 |
 
 Không đổi: Step 6 với B2 chuẩn (Bảng D, §4.5, phụ lục C; đã cập nhật từ 30/11), Bảng C theo ngưỡng B2 đã khóa, Hình 1 (vẽ bằng bản fit lại).
 
-## Chờ duyệt
+## Đã thống nhất với Dũng (07/12)
 
-1. **SUP-LR.** Thầy nêu 0,1593 / 0,1939 (bản fit đã đăng ký). v2 đặt bản này cạnh bản fit lại (donor bank, tol 1e-8: 0,1534 / 0,1771), giống cách đặt ngưỡng đăng ký cạnh ngưỡng hồi cứu. Phán quyết như nhau ở cả hai: ΔMCC đạt biên ở cả hai bộ, AUROC chỉ đạt 0,68 trên ReVeal. Cần chốt bản nào là số chính trong tóm tắt (v2 đang nêu bản đăng ký trước).
-2. **Tiêu đề:** phương án A (đang dùng) hay B ("A Diagnostic Replication of GRACE with Qwen3-Coder on Devign and ReVeal").
-3. **Ext20:** v2 chưa có mục Ext20. Thư 30/11 xếp Ext20 (bản 28/11) vào khóa luận; tin 01/12 coi Ext20 là đóng góp phương pháp của bài tạp chí. Cần chốt: thêm ngay một mục thăm dò với số 28/11, hay chờ kết quả E1 trên PrimeVul.
-4. **Phụ lục C2 / B1-H2 / v5:** chưa đưa vào bài; thư 30/11 xếp vào phụ lục khóa luận.
-5. Tài liệu Wei et al. (2023) cần kiểm lại thông tin trước khi nộp.
+1. **SUP-LR:** giữ như v2. Tóm tắt nêu bản fit đã đăng ký trước (0,1593 / 0,1939), bản fit lại (donor bank, tol 1e-8: 0,1534 / 0,1771) để trong ngoặc.
+2. **Tiêu đề:** phương án A.
+3. **Mở rộng:** thêm mục thăm dò ngắn §4.7 với tên LAVE và PQVE, không dùng tên Ext20. Phần kiểm định trên PrimeVul và Gemma 4 để riêng theo bản sửa đổi OSF.
+4. **Phụ lục C2 / B1-H2 / v5:** giữ như v2, không đưa vào bài.
+5. **Wei et al. (2023):** Dũng đã kiểm metadata trên arXiv 2303.03846. Tên bài đúng, đủ 11 tác giả, nội dung trích ở §2 khớp bài gốc.
+
+## Chờ thầy duyệt
+
+- Toàn bộ v2, gồm năm điểm trên.
+- §4.7 dùng số của báo cáo 28/11 (phạt tích tương tác ×10), là cấu hình thầy đã xem. Bản phạt đều được ghi làm độ nhạy. Bản đóng băng cho PrimeVul dùng phạt đều (bản sửa đổi OSF, §3).
 
 ## Dựng lại
 

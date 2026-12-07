@@ -195,6 +195,25 @@ Both raters selected the retrieved B2 example in all 30 pilot cases (15 per data
 
 The raters selected A in 15 cases and B in 15. They also agreed in all eight rubric columns, which largely tracked the final choice. Their explanations mostly cited shared function families, APIs or modules. We report the pilot descriptively. The unanimous choices leave no separate relevance groups for estimating a difference in accuracy or its confidence interval. Phase 2 covers mechanism-level relevance, conditional accuracy and label adjudication. One form was already in the repository when the second rater completed scoring. The worklog for the later submission states that the rater did not open the earlier form during scoring. Whether a relevant example helps the model detect the vulnerability (H6.1) will be tested in that later phase.
 
+### 4.7 Exploratory extension: prompt-sensitivity meta-learning (LAVE vs. PQVE)
+
+Table D shows that one B2 score adds little to a supervised baseline. A natural follow-up is whether the way Qwen's score changes across prompt variants carries more information. We fitted two L2-penalised logistic meta-models with grouped three-fold validation and an MCC cutoff selected on out-of-fold validation scores. PQVE (Pre-Query Vulnerability Estimator) uses the 34 baseline features of P_pre (Section 3.3), which are available before any LLM query. LAVE (LLM-Augmented Vulnerability Evaluator) adds 10 Qwen score columns from 14 prompt calls per function, three signals derived from the B2 score and its probes, and the 102 products of these signals with baseline features: 149 columns in all. The products are penalised ten times more strongly than the main effects. B1-H2 is not among the inputs. This analysis was not registered.
+
+**Table E. LAVE versus PQVE on the official test sets (exploratory).** Δ is the first model minus the second, with 95% paired cluster bootstrap intervals (5,000 draws, seed 20261117; commits on Devign, source-file hashes on ReVeal). MCC uses the PQVE validation cutoff for both models. LAVE-47 drops the 102 products and keeps the IDs, folds, penalty selection rule and cutoff. *Source:* lave-vulnerability-detection, commit [95ff19a](https://github.com/HuuHieu03/lave-vulnerability-detection/blob/95ff19a32d6a026312e4a6b75637ca7577857d35/evaluating/results/pen10/summary.md) (`evaluating/results/pen10/summary.md`, the run of the 28/11 report) and commit [6cc1362](https://github.com/HuuHieu03/lave-vulnerability-detection/tree/6cc1362e457479e94dc2de6eb140fdfc5f7feb75/LAVE_Ablations/results/pen10) (`LAVE_Ablations/results/pen10/`).
+
+| Comparison | Dataset | ΔAUROC [95% CI] | ΔAP [95% CI] | ΔMCC [95% CI] |
+|---|---|---|---|---|
+| LAVE − PQVE | Devign | +0.0292 [0.0186, 0.0400] | +0.0294 [0.0149, 0.0439] | +0.0742 [0.0452, 0.1031] |
+| LAVE − PQVE | ReVeal | +0.0324 [0.0123, 0.0527] | +0.1457 [0.0976, 0.1949] | +0.0631 [0.0128, 0.1129] |
+| LAVE − LAVE-47 | Devign | +0.0158 [0.0085, 0.0232] | +0.0126 [0.0017, 0.0237] | +0.0245 [0.0038, 0.0458] |
+| LAVE − LAVE-47 | ReVeal | +0.0201 [0.0053, 0.0361] | +0.0566 [0.0202, 0.0942] | +0.0377 [−0.0000, 0.0750] |
+| LAVE-47 − PQVE | Devign | +0.0134 [0.0051, 0.0217] | +0.0168 [0.0072, 0.0265] | +0.0496 [0.0230, 0.0759] |
+| LAVE-47 − PQVE | ReVeal | +0.0123 [−0.0061, 0.0294] | +0.0890 [0.0563, 0.1218] | +0.0254 [−0.0153, 0.0649] |
+
+LAVE reached AUROC 0.7446 and MCC 0.3610 on Devign (PQVE 0.7154 and 0.2868), and AUROC 0.8449 and MCC 0.4165 on ReVeal (PQVE 0.8125 and 0.3534). All six LAVE − PQVE intervals lie above zero. The 47-column control splits the gain: the main effects alone improve on PQVE on Devign and in AP on ReVeal, and the interaction products add a further gain in AUROC and AP on both datasets. This result can coexist with Table D because the two analyses use different inputs: Step 6 adds one B2 score, while LAVE uses many prompt variants and their interactions with the baseline features.
+
+We read this result as exploratory for four reasons. First, the test sets had been seen during the development of earlier versions of the extension. Second, LAVE needs 14 Qwen calls for each new function. Third, the gain depends on the configuration: with a uniform penalty on all columns, LAVE − PQVE was +0.0230 [0.0101, 0.0366] and +0.0244 [0.0020, 0.0475] AUROC, +0.0728 [0.0408, 0.1044] and +0.0672 [0.0140, 0.1180] MCC, and the Devign AP interval contained zero (+0.0162 [−0.0016, 0.0341]). Fourth, we have not tested whether the gain holds on independent data. A frozen version of the extension is registered separately for a test on a new dataset and with a second model family, and its results will be reported apart from this paper's registered tables.
+
 ## 5. Discussion
 
 B2 predicted vulnerability more often than B1 at the shared cutoff, even though the paired AUROC intervals contained zero. Flipping the example label also changed classifications while leaving the target and example code fixed. Reporting AUROC alongside MCC or F1 makes it possible to distinguish changes in ranking from changes at a particular cutoff.
