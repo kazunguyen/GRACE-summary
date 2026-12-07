@@ -80,3 +80,4 @@
 /scripts/resume_b3_lznt_linuxfix_20261109_v2.py -text
 /scripts/retry_b3_lznt_resume_20261109.py -text
 /Runs-management/publication_20261109_b3_thresholds/*.log -text whitespace=cr-at-eol,-trailing-space,-blank-at-eof
+/reproduction/sensitivity/inputs/** -text
