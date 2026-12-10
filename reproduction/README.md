@@ -16,7 +16,13 @@ SUP-LR dùng trong bài từ 07/12 là bản fit trên donor bank với bộ gi�
 
 Bảng độ nhạy S1 (SUP-LR theo tập train × `tol`) và S2 (Step 6 theo pipeline đăng ký, đặt cạnh bản viết lại của luận văn) dựng riêng bằng `reproduction/sensitivity/build_sensitivity_tables.py`; xem [`sensitivity/README.md`](sensitivity/README.md).
 
-Ngoài phạm vi: B3, B3-nodiff, B3-swap, B3-flip (thăm dò), chấm mù 30 ca, Ext20. Hình trong bài vẽ bằng notebook `[Official]-Paper/figures/generating-figures/generate_figures_wsl.ipynb`; script này chỉ sinh hình mặc định của kit.
+Bảng E (§4.7, LAVE so với PQVE, thăm dò) và đối chứng ALL-0 của Phụ lục C dựng bằng ba lệnh trong [`table_E/`](table_E/README.md), chép từ bộ công cụ thầy gửi ngày 10/12.
+
+**Đầu vào của SUP-LR.**
+- *Bản fit đã đăng ký* (toàn bộ train, `tol=1e-4`): điểm có sẵn trong `STEP6_supervised_anchors/runs/anchor/locked_step6_20261108/*/anchor_scores.csv`. Script đọc thẳng các tệp này.
+- *Bản fit lại* (donor bank, `tol=1e-8`): điểm có sẵn trong `donor_sup_tol1e8_20261207/anchor/`. Muốn fit lại từ đầu thì cần bundle vector CodeT5 của nhóm và `inputs.parquet`. Hai tệp này chỉ có trên máy nhóm; mã băm và lệnh ở [README của thư mục đó](donor_sup_tol1e8_20261207/README.md).
+
+Ngoài phạm vi: B3, B3-nodiff, B3-swap, B3-flip (thăm dò), chấm mù 30 ca, Ext20 trên dữ liệu mới. Hình trong bài vẽ bằng notebook `[Official]-Paper/figures/generating-figures/generate_figures_wsl.ipynb`; script này chỉ sinh hình mặc định của kit.
 
 ## Đầu vào (đều có trong git)
 

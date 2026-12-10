@@ -1,0 +1,58 @@
+[
+  {
+    "name": "evaluating_results_pen1.json",
+    "repo": "HuuHieu03/lave-vulnerability-detection",
+    "commit": "536427edb5fb007fd2fbfa3cc71a4f48cf1088b8",
+    "path": "evaluating/results/pen1/benchmark.json",
+    "git_blob": "70f46cb2fa44ecc71ab0fe7da90cd5bef47e3719",
+    "sha256": "ad7a12067c94045459db268b128683810cd0f0a38f6cd0a4aa45b0c7fb4d5ece"
+  },
+  {
+    "name": "evaluating_results_pen10.json",
+    "repo": "HuuHieu03/lave-vulnerability-detection",
+    "commit": "536427edb5fb007fd2fbfa3cc71a4f48cf1088b8",
+    "path": "evaluating/results/pen10/benchmark.json",
+    "git_blob": "2c7e34d9f2d8a3e57fc8c8c23a38f51abff2b0cf",
+    "sha256": "d63aee7557043f3a6b57ac128bd4580e67c40a1d475dca014aaa1043b661d3ae"
+  },
+  {
+    "name": "LAVE_Ablations_results_pen1.json",
+    "repo": "HuuHieu03/lave-vulnerability-detection",
+    "commit": "536427edb5fb007fd2fbfa3cc71a4f48cf1088b8",
+    "path": "LAVE_Ablations/results/pen1/benchmark.json",
+    "git_blob": "f885014d9b9e2992ce5470bd3959c5ff3dbb03cd",
+    "sha256": "57f5cae8d0507f9b595a7b85a8018e776aa8812dc77eab97a03fbe5034e1440f"
+  },
+  {
+    "name": "LAVE_Ablations_results_pen10.json",
+    "repo": "HuuHieu03/lave-vulnerability-detection",
+    "commit": "536427edb5fb007fd2fbfa3cc71a4f48cf1088b8",
+    "path": "LAVE_Ablations/results/pen10/benchmark.json",
+    "git_blob": "fcd49b3aa5927f20bcd2499ca285485108078bde",
+    "sha256": "0e34919a318241cef0f914f355ff9856e3fbe6cb34713d94c2859a0c8a0356d9"
+  },
+  {
+    "name": "h52_shared_threshold.json",
+    "repo": "kazunguyen/GRACE-summary",
+    "commit": "b9ef4ad097f9b82d4d1700989556dba50b9e971b",
+    "path": "[Official]-Paper/evidence/h52_shared_threshold.json",
+    "git_blob": "02e2d28153ba84edb113dd21566d9d7cb158b8e6",
+    "sha256": "f91599d2e0af75656adb455d62beb900253f99e3a859ed491236f4ace3122101"
+  },
+  {
+    "name": "step6_devign.json",
+    "repo": "kazunguyen/GRACE-summary",
+    "commit": "b9ef4ad097f9b82d4d1700989556dba50b9e971b",
+    "path": "STEP6_supervised_anchors/runs/complementarity_step6/step6_lock_64fb2c99d904_rerun_canonical_b2_20261125/devign/complementarity_step6.json",
+    "git_blob": "c5e85155297495fa7294355e5681ba245e161f29",
+    "sha256": "d56c95516bdee2603814f74bb0a364c68bbda2f178a281883aa2d5be2f68f2cf"
+  },
+  {
+    "name": "step6_reveal.json",
+    "repo": "kazunguyen/GRACE-summary",
+    "commit": "b9ef4ad097f9b82d4d1700989556dba50b9e971b",
+    "path": "STEP6_supervised_anchors/runs/complementarity_step6/step6_lock_64fb2c99d904_rerun_canonical_b2_20261125/reveal/complementarity_step6.json",
+    "git_blob": "cfc8d1600a9efa8da58675b542d4d9c99f7b191e",
+    "sha256": "55612876d34951e68c39016b9c8a0d0a5a85334c4785c8dc8e88ed85fef44ac0"
+  }
+]

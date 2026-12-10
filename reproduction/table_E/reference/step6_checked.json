@@ -1,0 +1,86 @@
+[
+  {
+    "dataset": "Devign",
+    "shared_threshold": 0.53,
+    "shared_delta_MCC": {
+      "delta": -0.0016152468542011689,
+      "lo": -0.010705478411467835,
+      "hi": 0.0074804349675571865,
+      "n_boot": 5000,
+      "n_degenerate": 0,
+      "seed": 20261117,
+      "unit": "cluster"
+    },
+    "delta_AUROC": {
+      "delta": -0.001450393416179474,
+      "hi": 0.0011886417927475484,
+      "lo": -0.004031713582662891,
+      "n_boot": 5000,
+      "n_degenerate": 0,
+      "seed": 20261117,
+      "unit": "cluster"
+    },
+    "own_threshold_delta_MCC": {
+      "delta": -0.0038732762021294054,
+      "hi": 0.007294969004674406,
+      "lo": -0.014887821696698991,
+      "n_boot": 5000,
+      "n_degenerate": 0,
+      "seed": 20261117,
+      "unit": "cluster"
+    },
+    "q0_gate_BA": 0.6389771988552223,
+    "all0_full": {
+      "both_right": 713,
+      "both_wrong": 257,
+      "coverage": 1.0,
+      "harm": 998,
+      "invalid_expert": 0,
+      "n_all": 2732,
+      "n_expert_valid": 2732,
+      "repair": 764
+    }
+  },
+  {
+    "dataset": "ReVeal",
+    "shared_threshold": 0.2,
+    "shared_delta_MCC": {
+      "delta": -0.007825183909161315,
+      "lo": -0.01685754014703994,
+      "hi": -0.000982843960375357,
+      "n_boot": 5000,
+      "n_degenerate": 0,
+      "seed": 20261117,
+      "unit": "cluster"
+    },
+    "delta_AUROC": {
+      "delta": -0.0004466944609886614,
+      "hi": 0.0008775678008132562,
+      "lo": -0.001743648359921693,
+      "n_boot": 5000,
+      "n_degenerate": 0,
+      "seed": 20261117,
+      "unit": "cluster"
+    },
+    "own_threshold_delta_MCC": {
+      "delta": -0.0010873278670748276,
+      "hi": 0.025974595719358513,
+      "lo": -0.028953426879228833,
+      "n_boot": 5000,
+      "n_degenerate": 0,
+      "seed": 20261117,
+      "unit": "cluster"
+    },
+    "q0_gate_BA": 0.7030056155875095,
+    "all0_full": {
+      "both_right": 1843,
+      "both_wrong": 114,
+      "coverage": 1.0,
+      "harm": 116,
+      "invalid_expert": 0,
+      "n_all": 2274,
+      "n_expert_valid": 2274,
+      "repair": 201
+    }
+  }
+]

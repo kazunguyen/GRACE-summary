@@ -1,0 +1,1289 @@
+{
+  "schema": "lave_evaluation_benchmark_v1",
+  "configuration": "pen1",
+  "delta_definition": "delta_M(A, B) = M(A) - M(B) for M in AP, AUROC, MCC; MCC of each model at its own validation-selected threshold",
+  "bootstrap": {
+    "draws": 5000,
+    "seed": 20261117,
+    "unit": "commit (Devign) / file (ReVeal), paired"
+  },
+  "step7_predictions_sha256": "ea03929bdcb37c6b25570e89c632ccd4fa142f09c692c4d438de4dfb08cd7d62",
+  "pqve_predictions_sha256": "eeeb1df7bbcaf2af140061327a9148c1920e4163293d4c9ed7d563f5e00dfe7f",
+  "evaluations_count": 12,
+  "missing": [],
+  "models": {
+    "devign": {
+      "P_post": {
+        "AP": 0.6998216329797681,
+        "AUROC": 0.7352693491437094,
+        "MCC": 0.34253681117465984
+      },
+      "P_pre": {
+        "AP": 0.6849246472809719,
+        "AUROC": 0.7122974587769437,
+        "MCC": 0.28125760224022756
+      },
+      "B2": {
+        "AP": 0.4855719008723548,
+        "AUROC": 0.530472827714194,
+        "MCC": 0.05970792503495321
+      },
+      "B0": {
+        "AP": 0.5153042802628277,
+        "AUROC": 0.5404850469482935,
+        "MCC": 0.09217439154641355
+      },
+      "SUP_LR": {
+        "AP": 0.6332087466174213,
+        "AUROC": 0.656295872704173,
+        "MCC": 0.20220763855900029
+      },
+      "RQ2_no_B2_flip_cue": {
+        "AP": 0.6996809982548633,
+        "AUROC": 0.7314179976101012,
+        "MCC": 0.3117333418695265
+      },
+      "RQ2_no_B2_nolabel_cue": {
+        "AP": 0.7035425686036332,
+        "AUROC": 0.737477442970164,
+        "MCC": 0.33852992797637943
+      },
+      "RQ2_no_B2_rand_mean": {
+        "AP": 0.6999156121248552,
+        "AUROC": 0.7352688096631754,
+        "MCC": 0.3485776922509668
+      },
+      "RQ3_B2_replaced_by_B2_nocpg": {
+        "AP": 0.6970696657519257,
+        "AUROC": 0.7294143669061062,
+        "MCC": 0.33547010358950724
+      }
+    },
+    "reveal": {
+      "P_post": {
+        "AP": 0.4664395375553811,
+        "AUROC": 0.8106674891517058,
+        "MCC": 0.4068340981573117
+      },
+      "P_pre": {
+        "AP": 0.3369337101051762,
+        "AUROC": 0.78392538075385,
+        "MCC": 0.33675683548673185
+      },
+      "B2": {
+        "AP": 0.12209053039836235,
+        "AUROC": 0.566157576788905,
+        "MCC": 0.0644842051733298
+      },
+      "B0": {
+        "AP": 0.12595094488478883,
+        "AUROC": 0.5740236535352675,
+        "MCC": 0.08742588479577715
+      },
+      "SUP_LR": {
+        "AP": 0.2678888517110678,
+        "AUROC": 0.7432985195269293,
+        "MCC": 0.23963649388924976
+      },
+      "RQ2_no_B2_flip_cue": {
+        "AP": 0.398460295457884,
+        "AUROC": 0.795073598230239,
+        "MCC": 0.3634741479217185
+      },
+      "RQ2_no_B2_nolabel_cue": {
+        "AP": 0.458611381451486,
+        "AUROC": 0.8114566493661193,
+        "MCC": 0.40329351439121547
+      },
+      "RQ2_no_B2_rand_mean": {
+        "AP": 0.46648399966537124,
+        "AUROC": 0.810688760316515,
+        "MCC": 0.39450277013979446
+      },
+      "RQ3_B2_replaced_by_B2_nocpg": {
+        "AP": 0.4219552497282484,
+        "AUROC": 0.7964200629626479,
+        "MCC": 0.3702709207099438
+      }
+    }
+  },
+  "evaluations": [
+    {
+      "id": "model_comparison/lave_vs_pqve",
+      "section": "model_comparison",
+      "report_part": "So sánh trên tập kiểm thử",
+      "script": "evaluating/model_comparison/lave_vs_pqve.py",
+      "title": "LAVE (P_post) - PQVE (P_pre)",
+      "A": "P_post",
+      "B": "P_pre",
+      "definition": "delta = M(A) - M(B); MCC of each model at its own validation-selected threshold",
+      "datasets": {
+        "devign": {
+          "n": 2732,
+          "groups": 2068,
+          "tau": {
+            "A": 0.42000000000000004,
+            "B": 0.46
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.6998216329797681,
+            "AUROC": 0.7352693491437094,
+            "MCC": 0.34253681117465984
+          },
+          "B_metrics": {
+            "AP": 0.6849246472809719,
+            "AUROC": 0.7122974587769437,
+            "MCC": 0.28125760224022756
+          },
+          "delta": {
+            "AP": {
+              "value": 0.014896985698796161,
+              "ci95": [
+                -0.0026530534310454375,
+                0.03273496225951052
+              ]
+            },
+            "AUROC": {
+              "value": 0.022971890366765724,
+              "ci95": [
+                0.009932873484390804,
+                0.03671768807492618
+              ]
+            },
+            "MCC": {
+              "value": 0.06127920893443228,
+              "ci95": [
+                0.027518838474813206,
+                0.09409982857889404
+              ]
+            }
+          }
+        },
+        "reveal": {
+          "n": 2274,
+          "groups": 646,
+          "tau": {
+            "A": 0.2,
+            "B": 0.16
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.4664395375553811,
+            "AUROC": 0.8106674891517058,
+            "MCC": 0.4068340981573117
+          },
+          "B_metrics": {
+            "AP": 0.3369337101051762,
+            "AUROC": 0.78392538075385,
+            "MCC": 0.33675683548673185
+          },
+          "delta": {
+            "AP": {
+              "value": 0.1295058274502049,
+              "ci95": [
+                0.08326639023672175,
+                0.17133916639051505
+              ]
+            },
+            "AUROC": {
+              "value": 0.026742108397855846,
+              "ci95": [
+                0.006607826945874754,
+                0.04673718308060359
+              ]
+            },
+            "MCC": {
+              "value": 0.07007726267057984,
+              "ci95": [
+                0.02265945801775575,
+                0.11739483462646659
+              ]
+            }
+          }
+        }
+      },
+      "result_file": "model_comparison/lave_vs_pqve.json",
+      "result_sha256": "d54eb8567446499f9caf70bdc7b0382c61d2d9b2974f9f34f95dc62fdec5ba3f"
+    },
+    {
+      "id": "model_comparison/lave_vs_b2",
+      "section": "model_comparison",
+      "report_part": "So sánh trên tập kiểm thử",
+      "script": "evaluating/model_comparison/lave_vs_b2.py",
+      "title": "LAVE (P_post) - B2",
+      "A": "P_post",
+      "B": "B2",
+      "definition": "delta = M(A) - M(B); MCC of each model at its own validation-selected threshold",
+      "datasets": {
+        "devign": {
+          "n": 2732,
+          "groups": 2068,
+          "tau": {
+            "A": 0.42000000000000004,
+            "B": 0.7
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.6998216329797681,
+            "AUROC": 0.7352693491437094,
+            "MCC": 0.34253681117465984
+          },
+          "B_metrics": {
+            "AP": 0.4855719008723548,
+            "AUROC": 0.530472827714194,
+            "MCC": 0.05970792503495321
+          },
+          "delta": {
+            "AP": {
+              "value": 0.21424973210741327,
+              "ci95": [
+                0.17469715356667503,
+                0.2529821411628694
+              ]
+            },
+            "AUROC": {
+              "value": 0.20479652142951543,
+              "ci95": [
+                0.16775687310944254,
+                0.2436603408852972
+              ]
+            },
+            "MCC": {
+              "value": 0.28282888613970664,
+              "ci95": [
+                0.2190396693959526,
+                0.34835004601705627
+              ]
+            }
+          }
+        },
+        "reveal": {
+          "n": 2274,
+          "groups": 646,
+          "tau": {
+            "A": 0.2,
+            "B": 0.12
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.4664395375553811,
+            "AUROC": 0.8106674891517058,
+            "MCC": 0.4068340981573117
+          },
+          "B_metrics": {
+            "AP": 0.12209053039836235,
+            "AUROC": 0.566157576788905,
+            "MCC": 0.0644842051733298
+          },
+          "delta": {
+            "AP": {
+              "value": 0.34434900715701877,
+              "ci95": [
+                0.27260959478709557,
+                0.41193572810244133
+              ]
+            },
+            "AUROC": {
+              "value": 0.24450991236280084,
+              "ci95": [
+                0.19034402374872716,
+                0.29885867076725536
+              ]
+            },
+            "MCC": {
+              "value": 0.3423498929839819,
+              "ci95": [
+                0.26395476184014754,
+                0.4214218404753692
+              ]
+            }
+          }
+        }
+      },
+      "result_file": "model_comparison/lave_vs_b2.json",
+      "result_sha256": "7a5114949e044ab012157b56d11dea5bfb09e6d5eabaf0109fc035f2236fce48"
+    },
+    {
+      "id": "model_comparison/lave_vs_b0",
+      "section": "model_comparison",
+      "report_part": "So sánh trên tập kiểm thử",
+      "script": "evaluating/model_comparison/lave_vs_b0.py",
+      "title": "LAVE (P_post) - B0",
+      "A": "P_post",
+      "B": "B0",
+      "definition": "delta = M(A) - M(B); MCC of each model at its own validation-selected threshold",
+      "datasets": {
+        "devign": {
+          "n": 2732,
+          "groups": 2068,
+          "tau": {
+            "A": 0.42000000000000004,
+            "B": 0.98
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.6998216329797681,
+            "AUROC": 0.7352693491437094,
+            "MCC": 0.34253681117465984
+          },
+          "B_metrics": {
+            "AP": 0.5153042802628277,
+            "AUROC": 0.5404850469482935,
+            "MCC": 0.09217439154641355
+          },
+          "delta": {
+            "AP": {
+              "value": 0.18451735271694036,
+              "ci95": [
+                0.14457791181975624,
+                0.22372955285625162
+              ]
+            },
+            "AUROC": {
+              "value": 0.19478430219541598,
+              "ci95": [
+                0.15848962975207656,
+                0.23173392583056115
+              ]
+            },
+            "MCC": {
+              "value": 0.2503624196282463,
+              "ci95": [
+                0.18887292614313334,
+                0.3113599213540452
+              ]
+            }
+          }
+        },
+        "reveal": {
+          "n": 2274,
+          "groups": 646,
+          "tau": {
+            "A": 0.2,
+            "B": 0.3
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.4664395375553811,
+            "AUROC": 0.8106674891517058,
+            "MCC": 0.4068340981573117
+          },
+          "B_metrics": {
+            "AP": 0.12595094488478883,
+            "AUROC": 0.5740236535352675,
+            "MCC": 0.08742588479577715
+          },
+          "delta": {
+            "AP": {
+              "value": 0.3404885926705923,
+              "ci95": [
+                0.26721445867959714,
+                0.408924436766308
+              ]
+            },
+            "AUROC": {
+              "value": 0.23664383561643831,
+              "ci95": [
+                0.17981862493425282,
+                0.2913509008364477
+              ]
+            },
+            "MCC": {
+              "value": 0.3194082133615346,
+              "ci95": [
+                0.23392340734719372,
+                0.4024003266634462
+              ]
+            }
+          }
+        }
+      },
+      "result_file": "model_comparison/lave_vs_b0.json",
+      "result_sha256": "f8074ed9c9e4a45b2d4707efd4350d6ac269cecce112701dd9049ddbe2e250bb"
+    },
+    {
+      "id": "model_comparison/pqve_vs_b2",
+      "section": "model_comparison",
+      "report_part": "So sánh trên tập kiểm thử",
+      "script": "evaluating/model_comparison/pqve_vs_b2.py",
+      "title": "PQVE (P_pre) - B2",
+      "A": "P_pre",
+      "B": "B2",
+      "definition": "delta = M(A) - M(B); MCC of each model at its own validation-selected threshold",
+      "datasets": {
+        "devign": {
+          "n": 2732,
+          "groups": 2068,
+          "tau": {
+            "A": 0.46,
+            "B": 0.7
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.6849246472809719,
+            "AUROC": 0.7122974587769437,
+            "MCC": 0.28125760224022756
+          },
+          "B_metrics": {
+            "AP": 0.4855719008723548,
+            "AUROC": 0.530472827714194,
+            "MCC": 0.05970792503495321
+          },
+          "delta": {
+            "AP": {
+              "value": 0.1993527464086171,
+              "ci95": [
+                0.1587656210983039,
+                0.2390938048713086
+              ]
+            },
+            "AUROC": {
+              "value": 0.1818246310627497,
+              "ci95": [
+                0.14234433489371362,
+                0.22323218329345673
+              ]
+            },
+            "MCC": {
+              "value": 0.22154967720527435,
+              "ci95": [
+                0.15796978798255962,
+                0.28775380630399355
+              ]
+            }
+          }
+        },
+        "reveal": {
+          "n": 2274,
+          "groups": 646,
+          "tau": {
+            "A": 0.16,
+            "B": 0.12
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.3369337101051762,
+            "AUROC": 0.78392538075385,
+            "MCC": 0.33675683548673185
+          },
+          "B_metrics": {
+            "AP": 0.12209053039836235,
+            "AUROC": 0.566157576788905,
+            "MCC": 0.0644842051733298
+          },
+          "delta": {
+            "AP": {
+              "value": 0.21484317970681385,
+              "ci95": [
+                0.15797706301231162,
+                0.27640691679941476
+              ]
+            },
+            "AUROC": {
+              "value": 0.217767803964945,
+              "ci95": [
+                0.16446021458038668,
+                0.27004491877657144
+              ]
+            },
+            "MCC": {
+              "value": 0.27227263031340204,
+              "ci95": [
+                0.20339297703690115,
+                0.34330346508356246
+              ]
+            }
+          }
+        }
+      },
+      "result_file": "model_comparison/pqve_vs_b2.json",
+      "result_sha256": "62be5081718d9367e107788dbaef5fec5121ccc151213d177f217932ccd713bb"
+    },
+    {
+      "id": "model_comparison/pqve_vs_b0",
+      "section": "model_comparison",
+      "report_part": "So sánh trên tập kiểm thử",
+      "script": "evaluating/model_comparison/pqve_vs_b0.py",
+      "title": "PQVE (P_pre) - B0",
+      "A": "P_pre",
+      "B": "B0",
+      "definition": "delta = M(A) - M(B); MCC of each model at its own validation-selected threshold",
+      "datasets": {
+        "devign": {
+          "n": 2732,
+          "groups": 2068,
+          "tau": {
+            "A": 0.46,
+            "B": 0.98
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.6849246472809719,
+            "AUROC": 0.7122974587769437,
+            "MCC": 0.28125760224022756
+          },
+          "B_metrics": {
+            "AP": 0.5153042802628277,
+            "AUROC": 0.5404850469482935,
+            "MCC": 0.09217439154641355
+          },
+          "delta": {
+            "AP": {
+              "value": 0.1696203670181442,
+              "ci95": [
+                0.1313448431992713,
+                0.20761097027502137
+              ]
+            },
+            "AUROC": {
+              "value": 0.17181241182865026,
+              "ci95": [
+                0.13473332543064762,
+                0.20960225491756002
+              ]
+            },
+            "MCC": {
+              "value": 0.189083210693814,
+              "ci95": [
+                0.13049925728491651,
+                0.24928951879541275
+              ]
+            }
+          }
+        },
+        "reveal": {
+          "n": 2274,
+          "groups": 646,
+          "tau": {
+            "A": 0.16,
+            "B": 0.3
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.3369337101051762,
+            "AUROC": 0.78392538075385,
+            "MCC": 0.33675683548673185
+          },
+          "B_metrics": {
+            "AP": 0.12595094488478883,
+            "AUROC": 0.5740236535352675,
+            "MCC": 0.08742588479577715
+          },
+          "delta": {
+            "AP": {
+              "value": 0.21098276522038736,
+              "ci95": [
+                0.15351516217043049,
+                0.2707188188019701
+              ]
+            },
+            "AUROC": {
+              "value": 0.20990172721858247,
+              "ci95": [
+                0.15508682423099207,
+                0.2635688065622758
+              ]
+            },
+            "MCC": {
+              "value": 0.2493309506909547,
+              "ci95": [
+                0.17599382853713483,
+                0.3227654628988317
+              ]
+            }
+          }
+        }
+      },
+      "result_file": "model_comparison/pqve_vs_b0.json",
+      "result_sha256": "ec201d0f1e0c9a38ddeb9057916b21d0e322e321d7b39c14e10002e4215f71fd"
+    },
+    {
+      "id": "model_comparison/b2_vs_b0",
+      "section": "model_comparison",
+      "report_part": "So sánh trên tập kiểm thử",
+      "script": "evaluating/model_comparison/b2_vs_b0.py",
+      "title": "B2 - B0",
+      "A": "B2",
+      "B": "B0",
+      "definition": "delta = M(A) - M(B); MCC of each model at its own validation-selected threshold",
+      "datasets": {
+        "devign": {
+          "n": 2732,
+          "groups": 2068,
+          "tau": {
+            "A": 0.7,
+            "B": 0.98
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.4855719008723548,
+            "AUROC": 0.530472827714194,
+            "MCC": 0.05970792503495321
+          },
+          "B_metrics": {
+            "AP": 0.5153042802628277,
+            "AUROC": 0.5404850469482935,
+            "MCC": 0.09217439154641355
+          },
+          "delta": {
+            "AP": {
+              "value": -0.029732379390472907,
+              "ci95": [
+                -0.04889000327822764,
+                -0.010128517206405284
+              ]
+            },
+            "AUROC": {
+              "value": -0.010012219234099451,
+              "ci95": [
+                -0.027994245193877783,
+                0.0077515141993516265
+              ]
+            },
+            "MCC": {
+              "value": -0.03246646651146034,
+              "ci95": [
+                -0.07498883097415143,
+                0.010576316823787785
+              ]
+            }
+          }
+        },
+        "reveal": {
+          "n": 2274,
+          "groups": 646,
+          "tau": {
+            "A": 0.12,
+            "B": 0.3
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.12209053039836235,
+            "AUROC": 0.566157576788905,
+            "MCC": 0.0644842051733298
+          },
+          "B_metrics": {
+            "AP": 0.12595094488478883,
+            "AUROC": 0.5740236535352675,
+            "MCC": 0.08742588479577715
+          },
+          "delta": {
+            "AP": {
+              "value": -0.003860414486426489,
+              "ci95": [
+                -0.018788789989165635,
+                0.008929860343139404
+              ]
+            },
+            "AUROC": {
+              "value": -0.007866076746362527,
+              "ci95": [
+                -0.03568154525727945,
+                0.018250654259028283
+              ]
+            },
+            "MCC": {
+              "value": -0.02294167962244735,
+              "ci95": [
+                -0.06299872022886621,
+                0.015331229495360116
+              ]
+            }
+          }
+        }
+      },
+      "result_file": "model_comparison/b2_vs_b0.json",
+      "result_sha256": "a8671822cc9e8a5e46bc59e95b4ef5113cfe6a8aeec4999fad072784d7edb2fe"
+    },
+    {
+      "id": "model_comparison/sup_lr_vs_b2",
+      "section": "model_comparison",
+      "report_part": "So sánh trên tập kiểm thử",
+      "script": "evaluating/model_comparison/sup_lr_vs_b2.py",
+      "title": "SUP-LR - B2",
+      "A": "SUP_LR",
+      "B": "B2",
+      "definition": "delta = M(A) - M(B); MCC of each model at its own validation-selected threshold",
+      "datasets": {
+        "devign": {
+          "n": 2732,
+          "groups": 2068,
+          "tau": {
+            "A": 0.35,
+            "B": 0.7
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.6332087466174213,
+            "AUROC": 0.656295872704173,
+            "MCC": 0.20220763855900029
+          },
+          "B_metrics": {
+            "AP": 0.4855719008723548,
+            "AUROC": 0.530472827714194,
+            "MCC": 0.05970792503495321
+          },
+          "delta": {
+            "AP": {
+              "value": 0.14763684574506653,
+              "ci95": [
+                0.10884224527864901,
+                0.1857158839443942
+              ]
+            },
+            "AUROC": {
+              "value": 0.12582304498997898,
+              "ci95": [
+                0.08669864703363912,
+                0.16720347565963126
+              ]
+            },
+            "MCC": {
+              "value": 0.14249971352404708,
+              "ci95": [
+                0.07869092655072851,
+                0.21024467332759916
+              ]
+            }
+          }
+        },
+        "reveal": {
+          "n": 2274,
+          "groups": 646,
+          "tau": {
+            "A": 0.1,
+            "B": 0.12
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.2678888517110678,
+            "AUROC": 0.7432985195269293,
+            "MCC": 0.23963649388924976
+          },
+          "B_metrics": {
+            "AP": 0.12209053039836235,
+            "AUROC": 0.566157576788905,
+            "MCC": 0.0644842051733298
+          },
+          "delta": {
+            "AP": {
+              "value": 0.14579832131270545,
+              "ci95": [
+                0.09253751512467862,
+                0.2080105071949483
+              ]
+            },
+            "AUROC": {
+              "value": 0.17714094273802428,
+              "ci95": [
+                0.12202691856457545,
+                0.2317220728321946
+              ]
+            },
+            "MCC": {
+              "value": 0.17515228871591998,
+              "ci95": [
+                0.10769542092223097,
+                0.2413587771827244
+              ]
+            }
+          }
+        }
+      },
+      "result_file": "model_comparison/sup_lr_vs_b2.json",
+      "result_sha256": "46d8fba1c97e43eaace53bc6388d5f8c781c3a90f04f7dbbda7e4160f9f4fede"
+    },
+    {
+      "id": "ablation_rq2_rq4/rq2_lave_vs_no_b2_flip",
+      "section": "ablation_rq2_rq4",
+      "report_part": "Phân tích bổ sung RQ2–RQ4",
+      "script": "evaluating/ablation_rq2_rq4/rq2_lave_vs_no_b2_flip.py",
+      "title": "LAVE - LAVE without the B2-flip score and the B2 - B2-flip signal",
+      "A": "P_post",
+      "B": "RQ2_no_B2_flip_cue",
+      "definition": "delta = M(A) - M(B); MCC of each model at its own validation-selected threshold",
+      "datasets": {
+        "devign": {
+          "n": 2732,
+          "groups": 2068,
+          "tau": {
+            "A": 0.42000000000000004,
+            "B": 0.55
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.6998216329797681,
+            "AUROC": 0.7352693491437094,
+            "MCC": 0.34253681117465984
+          },
+          "B_metrics": {
+            "AP": 0.6996809982548633,
+            "AUROC": 0.7314179976101012,
+            "MCC": 0.3117333418695265
+          },
+          "delta": {
+            "AP": {
+              "value": 0.0001406347249047757,
+              "ci95": [
+                -0.00901758848079183,
+                0.009221043732682628
+              ]
+            },
+            "AUROC": {
+              "value": 0.0038513515336082715,
+              "ci95": [
+                -0.002958056959016406,
+                0.010716980268944222
+              ]
+            },
+            "MCC": {
+              "value": 0.030803469305133335,
+              "ci95": [
+                -0.005591272385534919,
+                0.06516936925826661
+              ]
+            }
+          }
+        },
+        "reveal": {
+          "n": 2274,
+          "groups": 646,
+          "tau": {
+            "A": 0.2,
+            "B": 0.17
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.4664395375553811,
+            "AUROC": 0.8106674891517058,
+            "MCC": 0.4068340981573117
+          },
+          "B_metrics": {
+            "AP": 0.398460295457884,
+            "AUROC": 0.795073598230239,
+            "MCC": 0.3634741479217185
+          },
+          "delta": {
+            "AP": {
+              "value": 0.06797924209749712,
+              "ci95": [
+                0.038952442554734255,
+                0.09592410524020671
+              ]
+            },
+            "AUROC": {
+              "value": 0.015593890921466791,
+              "ci95": [
+                0.003964571598398192,
+                0.02713913390774382
+              ]
+            },
+            "MCC": {
+              "value": 0.04335995023559319,
+              "ci95": [
+                0.003229869447738724,
+                0.08290955298606202
+              ]
+            }
+          }
+        }
+      },
+      "result_file": "ablation_rq2_rq4/rq2_lave_vs_no_b2_flip.json",
+      "result_sha256": "0a83ad6afb16239f91f0c641a28dbdc11ddf17554817d36b16cf75a13950176b"
+    },
+    {
+      "id": "ablation_rq2_rq4/rq2_lave_vs_no_b2_nolabel",
+      "section": "ablation_rq2_rq4",
+      "report_part": "Phân tích bổ sung RQ2–RQ4",
+      "script": "evaluating/ablation_rq2_rq4/rq2_lave_vs_no_b2_nolabel.py",
+      "title": "LAVE - LAVE without the B2-nolabel score and the B2 - B2-nolabel signal",
+      "A": "P_post",
+      "B": "RQ2_no_B2_nolabel_cue",
+      "definition": "delta = M(A) - M(B); MCC of each model at its own validation-selected threshold",
+      "datasets": {
+        "devign": {
+          "n": 2732,
+          "groups": 2068,
+          "tau": {
+            "A": 0.42000000000000004,
+            "B": 0.4
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.6998216329797681,
+            "AUROC": 0.7352693491437094,
+            "MCC": 0.34253681117465984
+          },
+          "B_metrics": {
+            "AP": 0.7035425686036332,
+            "AUROC": 0.737477442970164,
+            "MCC": 0.33852992797637943
+          },
+          "delta": {
+            "AP": {
+              "value": -0.003720935623865107,
+              "ci95": [
+                -0.009255165808804991,
+                0.0009732273528171793
+              ]
+            },
+            "AUROC": {
+              "value": -0.0022080938264545935,
+              "ci95": [
+                -0.005148774211832704,
+                0.0007905609794386034
+              ]
+            },
+            "MCC": {
+              "value": 0.004006883198280409,
+              "ci95": [
+                -0.010962030999553032,
+                0.018719189999227316
+              ]
+            }
+          }
+        },
+        "reveal": {
+          "n": 2274,
+          "groups": 646,
+          "tau": {
+            "A": 0.2,
+            "B": 0.16
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.4664395375553811,
+            "AUROC": 0.8106674891517058,
+            "MCC": 0.4068340981573117
+          },
+          "B_metrics": {
+            "AP": 0.458611381451486,
+            "AUROC": 0.8114566493661193,
+            "MCC": 0.40329351439121547
+          },
+          "delta": {
+            "AP": {
+              "value": 0.00782815610389509,
+              "ci95": [
+                -0.010576084677385371,
+                0.02264898478386705
+              ]
+            },
+            "AUROC": {
+              "value": -0.0007891602144134424,
+              "ci95": [
+                -0.009369003180968904,
+                0.0070773935706184175
+              ]
+            },
+            "MCC": {
+              "value": 0.003540583766096228,
+              "ci95": [
+                -0.029095795660121767,
+                0.033343475858125055
+              ]
+            }
+          }
+        }
+      },
+      "result_file": "ablation_rq2_rq4/rq2_lave_vs_no_b2_nolabel.json",
+      "result_sha256": "10c0dcbd8297d7a1140fedc1375a251cd7d4f1e499676e4177ec2f72f91b9131"
+    },
+    {
+      "id": "ablation_rq2_rq4/rq2_lave_vs_no_b2_rand",
+      "section": "ablation_rq2_rq4",
+      "report_part": "Phân tích bổ sung RQ2–RQ4",
+      "script": "evaluating/ablation_rq2_rq4/rq2_lave_vs_no_b2_rand.py",
+      "title": "LAVE - LAVE without the mean B2-rand score",
+      "A": "P_post",
+      "B": "RQ2_no_B2_rand_mean",
+      "definition": "delta = M(A) - M(B); MCC of each model at its own validation-selected threshold",
+      "datasets": {
+        "devign": {
+          "n": 2732,
+          "groups": 2068,
+          "tau": {
+            "A": 0.42000000000000004,
+            "B": 0.43
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.6998216329797681,
+            "AUROC": 0.7352693491437094,
+            "MCC": 0.34253681117465984
+          },
+          "B_metrics": {
+            "AP": 0.6999156121248552,
+            "AUROC": 0.7352688096631754,
+            "MCC": 0.3485776922509668
+          },
+          "delta": {
+            "AP": {
+              "value": -9.397914508713079e-05,
+              "ci95": [
+                -0.0005721835623831717,
+                0.0003677584824910233
+              ]
+            },
+            "AUROC": {
+              "value": 5.394805340230846e-07,
+              "ci95": [
+                -0.00037252028640522293,
+                0.0003703302848250572
+              ]
+            },
+            "MCC": {
+              "value": -0.006040881076306959,
+              "ci95": [
+                -0.0165498122595066,
+                0.004343286389596323
+              ]
+            }
+          }
+        },
+        "reveal": {
+          "n": 2274,
+          "groups": 646,
+          "tau": {
+            "A": 0.2,
+            "B": 0.19
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.4664395375553811,
+            "AUROC": 0.8106674891517058,
+            "MCC": 0.4068340981573117
+          },
+          "B_metrics": {
+            "AP": 0.46648399966537124,
+            "AUROC": 0.810688760316515,
+            "MCC": 0.39450277013979446
+          },
+          "delta": {
+            "AP": {
+              "value": -4.446210999015099e-05,
+              "ci95": [
+                -0.0007292439047614397,
+                0.0006869168925908168
+              ]
+            },
+            "AUROC": {
+              "value": -2.1271164809211207e-05,
+              "ci95": [
+                -0.0006072832708526321,
+                0.0005907485503550718
+              ]
+            },
+            "MCC": {
+              "value": 0.01233132801751724,
+              "ci95": [
+                0.0003313005216860414,
+                0.02343519508333474
+              ]
+            }
+          }
+        }
+      },
+      "result_file": "ablation_rq2_rq4/rq2_lave_vs_no_b2_rand.json",
+      "result_sha256": "4bf336922c24baa39cd83b6bd0d11d18a300a663486fb07b11c138d62525de3f"
+    },
+    {
+      "id": "ablation_rq2_rq4/rq3_lave_vs_b2_nocpg",
+      "section": "ablation_rq2_rq4",
+      "report_part": "Phân tích bổ sung RQ2–RQ4",
+      "script": "evaluating/ablation_rq2_rq4/rq3_lave_vs_b2_nocpg.py",
+      "title": "LAVE - LAVE with B2 replaced by B2_nocpg",
+      "A": "P_post",
+      "B": "RQ3_B2_replaced_by_B2_nocpg",
+      "definition": "delta = M(A) - M(B); MCC of each model at its own validation-selected threshold",
+      "datasets": {
+        "devign": {
+          "n": 2732,
+          "groups": 2068,
+          "tau": {
+            "A": 0.42000000000000004,
+            "B": 0.46
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.6998216329797681,
+            "AUROC": 0.7352693491437094,
+            "MCC": 0.34253681117465984
+          },
+          "B_metrics": {
+            "AP": 0.6970696657519257,
+            "AUROC": 0.7294143669061062,
+            "MCC": 0.33547010358950724
+          },
+          "delta": {
+            "AP": {
+              "value": 0.0027519672278423224,
+              "ci95": [
+                -0.008295450303750826,
+                0.013871783794580506
+              ]
+            },
+            "AUROC": {
+              "value": 0.005854982237603279,
+              "ci95": [
+                -0.0014423871942922243,
+                0.013096069431739452
+              ]
+            },
+            "MCC": {
+              "value": 0.0070667075851525984,
+              "ci95": [
+                -0.01854696290648895,
+                0.03205112885863704
+              ]
+            }
+          }
+        },
+        "reveal": {
+          "n": 2274,
+          "groups": 646,
+          "tau": {
+            "A": 0.2,
+            "B": 0.2
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.4664395375553811,
+            "AUROC": 0.8106674891517058,
+            "MCC": 0.4068340981573117
+          },
+          "B_metrics": {
+            "AP": 0.4219552497282484,
+            "AUROC": 0.7964200629626479,
+            "MCC": 0.3702709207099438
+          },
+          "delta": {
+            "AP": {
+              "value": 0.04448428782713271,
+              "ci95": [
+                0.004902130529903415,
+                0.08013728025845185
+              ]
+            },
+            "AUROC": {
+              "value": 0.014247426189057943,
+              "ci95": [
+                0.001313236932261197,
+                0.027600001002265038
+              ]
+            },
+            "MCC": {
+              "value": 0.03656317744736792,
+              "ci95": [
+                0.004020920668388249,
+                0.07103561942718405
+              ]
+            }
+          }
+        }
+      },
+      "result_file": "ablation_rq2_rq4/rq3_lave_vs_b2_nocpg.json",
+      "result_sha256": "44365b52059dbeafd0753a8912b58cf7be9655420064146f7b485cf5518ba977"
+    },
+    {
+      "id": "ablation_rq2_rq4/rq4_lave_vs_pqve",
+      "section": "ablation_rq2_rq4",
+      "report_part": "Phân tích bổ sung RQ2–RQ4",
+      "script": "evaluating/ablation_rq2_rq4/rq4_lave_vs_pqve.py",
+      "title": "LAVE (P_post) - PQVE (P_pre)",
+      "A": "P_post",
+      "B": "P_pre",
+      "definition": "delta = M(A) - M(B); MCC of each model at its own validation-selected threshold",
+      "datasets": {
+        "devign": {
+          "n": 2732,
+          "groups": 2068,
+          "tau": {
+            "A": 0.42000000000000004,
+            "B": 0.46
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.6998216329797681,
+            "AUROC": 0.7352693491437094,
+            "MCC": 0.34253681117465984
+          },
+          "B_metrics": {
+            "AP": 0.6849246472809719,
+            "AUROC": 0.7122974587769437,
+            "MCC": 0.28125760224022756
+          },
+          "delta": {
+            "AP": {
+              "value": 0.014896985698796161,
+              "ci95": [
+                -0.0026530534310454375,
+                0.03273496225951052
+              ]
+            },
+            "AUROC": {
+              "value": 0.022971890366765724,
+              "ci95": [
+                0.009932873484390804,
+                0.03671768807492618
+              ]
+            },
+            "MCC": {
+              "value": 0.06127920893443228,
+              "ci95": [
+                0.027518838474813206,
+                0.09409982857889404
+              ]
+            }
+          }
+        },
+        "reveal": {
+          "n": 2274,
+          "groups": 646,
+          "tau": {
+            "A": 0.2,
+            "B": 0.16
+          },
+          "valid_bootstrap_draws": 5000,
+          "A_metrics": {
+            "AP": 0.4664395375553811,
+            "AUROC": 0.8106674891517058,
+            "MCC": 0.4068340981573117
+          },
+          "B_metrics": {
+            "AP": 0.3369337101051762,
+            "AUROC": 0.78392538075385,
+            "MCC": 0.33675683548673185
+          },
+          "delta": {
+            "AP": {
+              "value": 0.1295058274502049,
+              "ci95": [
+                0.08326639023672175,
+                0.17133916639051505
+              ]
+            },
+            "AUROC": {
+              "value": 0.026742108397855846,
+              "ci95": [
+                0.006607826945874754,
+                0.04673718308060359
+              ]
+            },
+            "MCC": {
+              "value": 0.07007726267057984,
+              "ci95": [
+                0.02265945801775575,
+                0.11739483462646659
+              ]
+            }
+          }
+        }
+      },
+      "result_file": "ablation_rq2_rq4/rq4_lave_vs_pqve.json",
+      "result_sha256": "26640813cfad2d7ed31bf926c9c5918f1cebbba3a19c7d32ccad1f2ed6b0d012"
+    }
+  ],
+  "report_comparison_total": null
+}
