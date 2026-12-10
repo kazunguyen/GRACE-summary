@@ -1,7 +1,7 @@
 # AGENTS.md — AI Agent Operating Manual & Governance Contract
 
 > **Project:** GRACE Diagnostic Replication & Contrastive Evaluation (`grace_diag_replication_v1`)  
-> **Registration Status:** **PUBLIC REGISTRATION** on OSF Registries ([`https://osf.io/fqgh2`](https://osf.io/fqgh2))  
+> **Registration Status:** **PUBLIC REGISTRATION** on OSF Registries ([`https://osf.io/hpwyc`](https://osf.io/hpwyc), DOI `10.17605/OSF.IO/HPWYC`; registered from OSF project `fqgh2`)  
 > **Official Timestamp:** `Nov 3, 2026, 11:13 PM` (Asia/Bangkok)  
 > **Repository Baseline Tag:** `prereg-v1` (Commit `7a1e16168591c37f005599cb4d5dc3ce33f7d950`)  
 > **Dedicated Freeze Branch:** `release/osf-preregistration`  
