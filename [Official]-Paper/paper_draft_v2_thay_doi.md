@@ -38,3 +38,30 @@ Không đổi: Step 6 với B2 chuẩn (Bảng D, §4.5, phụ lục C; đã c�
 ## Dựng lại
 
 `paper_draft_v2*.md` được dựng bằng script từ v1 và file đề xuất; mọi số trong v2 đều có trong v1, file đề xuất, `evidence/tables_prereg/table_A_metrics.csv`, sổ PA1 (`reproduction/evidence_20261130/pa1_canonical/contrasts.csv`) hoặc `reproduction/donor_sup_tol1e8_20261207/`.
+
+## Bản v2.1 của thầy (10/12/2026) và việc tiếp theo
+
+Thầy đồng ý hoàn thiện bài tạp chí dựa trên v2 và gửi bản Word v2.1 (Anh và Việt) trong bộ công cụ `GRACE_bo_thuc_nghiem_cho_Hieu.zip`. Từ nay bản gốc là `paper_draft_v2_1.md` / `paper_draft_v2_1_vi.md`. Bản Word gốc của thầy lưu ở `word/*_thay.docx`; hình quy trình mới ở `figures/protocol_*.png`. Bản v2 giữ nguyên để so sánh.
+
+**Thầy đã sửa trong v2.1:**
+- §3.3: nêu SUP-LR đã đăng ký (train đầy đủ, tol 10⁻⁴) trước, bản fit lại (kho sạch, tol 10⁻⁸) sau.
+- §4.2: tách tiêu chí phục hồi 80% đã đăng ký khỏi phép kiểm tương đương bổ sung sau.
+- §4.4, §4.5: ΔAUROC và ΔMCC tại ngưỡng chung, và tại ngưỡng riêng của từng mô hình.
+- §4.7, Bảng E: số pen1 lượt 01/12 (SUP tol 10⁻⁴); vai trò của tương tác đọc từ phép so 149 với 47.
+- Phụ lục C: đối chứng ALL-0 trên cùng các hàm được định tuyến.
+- Phụ lục E: độ nhạy pen10, lấy từ HEAD `536427e` (thay số 28/11 trong v2).
+- Hình quy trình thay khối mermaid; link hình dùng đường dẫn tương đối.
+
+**Hiếu thêm ngày 10/12:**
+- Phụ lục B có một đoạn B3v2 (thăm dò):
+  - cách tạo cặp Devign theo commit sửa lỗi; cặp ReVeal chỉ dựa trên độ tương đồng;
+  - hai người duyệt do AI mô phỏng; bộ lọc độ dài;
+  - ngưỡng nằm ở biên lưới;
+  - so với B2: ΔAUROC và ΔMCC, tỷ lệ dự đoán dương, tỷ lệ đổi dự đoán khi đảo nhãn.
+
+  Nguồn: `GRACE/B3v2/evidence/b3_deltas.json` tại `final-v4`.
+
+**Còn lại** (kế hoạch `lave-vulnerability-detection/docs/plans/2026-12-10_plan_chay-thuc-nghiem-va-hoan-thien-bai.md`, GĐ 7):
+- P4: chạy gói tái lập từ một commit sạch với scikit-learn 1.5.2 (Bảng E đã dựng lại khớp, sai lệch 3,3e-16, ngày 10/12).
+- P6: viết mục E1 và E2 khi có kết quả.
+- P7: bản v3, chọn tạp chí và áp mẫu.
