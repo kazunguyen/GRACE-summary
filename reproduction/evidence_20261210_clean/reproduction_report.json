@@ -1,0 +1,360 @@
+{
+  "schema": "grace_reproduce_main_tables_v1",
+  "git_head": "4787e5cf4929063072b6582a188b5970e7c5123e",
+  "relevant_paths_dirty": false,
+  "python": "3.12.4",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "versions": {
+    "numpy": "2.1.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.5.2",
+    "PyYAML": "6.0.2",
+    "matplotlib": "3.10.1"
+  },
+  "pinned": {
+    "numpy": "2.1.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.5.2",
+    "PyYAML": "6.0.2",
+    "matplotlib": "3.10.1"
+  },
+  "stages": [
+    "inputs",
+    "import",
+    "tables",
+    "step6",
+    "pa1"
+  ],
+  "with_pa1_control": true,
+  "checks": [
+    {
+      "stage": "inputs",
+      "check": "kit v1.2 zip SHA-256 = inventory kit_sha256",
+      "status": "PASS",
+      "detail": "2b29dfd3a369"
+    },
+    {
+      "stage": "inputs",
+      "check": "30 test sources present with inventory SHA-256",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "stage": "inputs",
+      "check": "30 committed validation records match inventory SHA-256",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "stage": "import",
+      "check": "import_records.py exit 0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "stage": "import",
+      "check": "60/60 records.jsonl match inventory records_sha256",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "stage": "import",
+      "check": "SUP anchor scores",
+      "status": "INFO",
+      "detail": "90099 rows from 2 anchor_scores.csv"
+    },
+    {
+      "stage": "tables",
+      "check": "tables_prereg: evaluate_final exit 0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "stage": "tables",
+      "check": "tables_prereg/table_A_metrics.csv byte-identical to paper evidence",
+      "status": "PASS",
+      "detail": "542fe410e095"
+    },
+    {
+      "stage": "tables",
+      "check": "tables_prereg/table_B_contrasts.csv byte-identical to paper evidence",
+      "status": "PASS",
+      "detail": "f6199f1d57cd"
+    },
+    {
+      "stage": "tables",
+      "check": "tables_prereg/table_C_sensitivity.csv byte-identical to paper evidence",
+      "status": "PASS",
+      "detail": "f7d85a0b5ac6"
+    },
+    {
+      "stage": "tables",
+      "check": "tables_corrected: evaluate_final exit 0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "stage": "tables",
+      "check": "tables_corrected/table_A_metrics.csv byte-identical to paper evidence",
+      "status": "PASS",
+      "detail": "35959fcc7726"
+    },
+    {
+      "stage": "tables",
+      "check": "tables_corrected/table_B_contrasts.csv byte-identical to paper evidence",
+      "status": "PASS",
+      "detail": "5f96b0428b00"
+    },
+    {
+      "stage": "tables",
+      "check": "tables_corrected/table_C_sensitivity.csv byte-identical to paper evidence",
+      "status": "PASS",
+      "detail": "f7d85a0b5ac6"
+    },
+    {
+      "stage": "step6",
+      "check": "Step 6 canonical rerun exit 0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "stage": "step6",
+      "check": "devign/complementarity_step6.json identical to tracked 25/11 rerun",
+      "status": "PASS",
+      "detail": "d56c95516bde"
+    },
+    {
+      "stage": "step6",
+      "check": "devign/joined_validation.csv identical to tracked 25/11 rerun",
+      "status": "PASS",
+      "detail": "cc7023c24f1a"
+    },
+    {
+      "stage": "step6",
+      "check": "devign/joined_test.csv identical to tracked 25/11 rerun",
+      "status": "PASS",
+      "detail": "ab974623c80a"
+    },
+    {
+      "stage": "step6",
+      "check": "reveal/complementarity_step6.json identical to tracked 25/11 rerun",
+      "status": "PASS",
+      "detail": "55612876d349"
+    },
+    {
+      "stage": "step6",
+      "check": "reveal/joined_validation.csv identical to tracked 25/11 rerun",
+      "status": "PASS",
+      "detail": "894f12eeb9a2"
+    },
+    {
+      "stage": "step6",
+      "check": "reveal/joined_test.csv identical to tracked 25/11 rerun",
+      "status": "PASS",
+      "detail": "e71379f03d76"
+    },
+    {
+      "stage": "step6",
+      "check": "devign Table D",
+      "status": "INFO",
+      "detail": "dMCC -0.0016 [-0.0107; +0.0075] at tau 0.53; repairs 400 vs random p95 464.0"
+    },
+    {
+      "stage": "step6",
+      "check": "reveal Table D",
+      "status": "INFO",
+      "detail": "dMCC -0.0078 [-0.0169; -0.0010] at tau 0.2; repairs 164 vs random p95 173.3"
+    },
+    {
+      "stage": "pa1",
+      "check": "control (lock 44f00d19) exit 0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "stage": "pa1",
+      "check": "control contrasts.csv byte-identical to committed ledger",
+      "status": "PASS",
+      "detail": "5edfb5824f0b"
+    },
+    {
+      "stage": "pa1",
+      "check": "control sensitivity.csv byte-identical to committed ledger",
+      "status": "PASS",
+      "detail": "d981af7660dc"
+    },
+    {
+      "stage": "pa1",
+      "check": "canonical Step 6 ledger exit 0",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "stage": "pa1",
+      "check": "sensitivity.csv unchanged by canonical Step 6",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "stage": "pa1",
+      "check": "same contrast rows as committed ledger",
+      "status": "PASS",
+      "detail": "132 rows"
+    },
+    {
+      "stage": "pa1",
+      "check": "only P-PRE/P-POST rows and Holm-adjusted p-values change",
+      "status": "PASS",
+      "detail": "18 expected cell changes"
+    },
+    {
+      "stage": "pa1",
+      "check": "interval verdicts changed",
+      "status": "INFO",
+      "detail": "none"
+    }
+  ],
+  "steps": [
+    {
+      "step": "import_records_test",
+      "exit": 0,
+      "seconds": 5.8,
+      "argv": [
+        "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\claude\\2d7e55eb8a01d933\\a848a05c-b1d1-4912-bb52-ae3b2d28b7b2\\scratchpad\\venv-repro312\\Scripts\\python.exe",
+        "<repo>\\runs\\reproduce\\kit\\grace_diag_kit\\scripts\\import_records.py",
+        "--src",
+        "<repo>\\02_Arm_B0_Source_Only\\output\\kaggle_20261101_duchuynguyen1802\\grace_b0_runs\\devign\\test\\records.jsonl",
+        "<repo>\\03_Arm_B1_Graph_Only\\output\\kaggle_run_02\\grace_b1_runs\\devign\\test\\records.jsonl",
+        "<repo>\\Runs-management\\kaggle_outputs_20261107\\b1h2_test_latest\\b1_h2_test\\seed_42\\devign\\test\\records.jsonl",
+        "<repo>\\Runs-management\\run_handoff_20261108\\completed_results\\b1_full_test_completed_20261108\\B1-full\\seed_42\\devign\\test\\records.jsonl",
+        "<repo>\\Runs-management\\b1_shuf_kaggle_output_20261109\\b1_shuf_locked_20261108\\B1-shuf\\seed_42\\devign\\test\\records.jsonl",
+        "<repo>\\Runs-management\\b1_shuf_kaggle_output_20261109\\b1_shuf_locked_20261108\\B1-shuf\\seed_43\\devign\\test\\records.jsonl",
+        "<repo>\\Runs-management\\b1_shuf_kaggle_output_20261109\\b1_shuf_locked_20261108\\B1-shuf\\seed_44\\devign\\test\\records.jsonl",
+        "<repo>\\01_Author_Baseline_Unified\\output\\local_full\\inference_qwen_q4_b2_frozen_donor_20261102\\devign\\test\\records.jsonl",
+        "<repo>\\04_Arm_B2_Flip\\output\\kaggle_20261105_quangdung1111_run2\\grace_b2_flip_frozen_donor_20261104_inherit_b2_9h30\\devign\\test\\records.jsonl",
+        "<repo>\\Runs-management\\run_handoff_20261108\\completed_results\\B2-labelonly\\seed_42\\devign\\test\\records.jsonl",
+        "<repo>\\Runs-management\\run_handoff_20261108\\completed_results\\B2-nolabel\\seed_42\\devign\\test\\records.jsonl",
+        "<repo>\\06_Arm_B2_Rand\\test_results_20261107\\seed_42\\devign\\test\\records.jsonl",
+        "<repo>\\06_Arm_B2_Rand\\test_results_20261107\\seed_43\\devign\\test\\records.jsonl",
+        "<repo>\\06_Arm_B2_Rand\\test_results_20261107\\seed_44\\devign\\test\\records.jsonl",
+        "<repo>\\Runs-management\\run_handoff_20261108\\completed_results\\B2-rep\\seed_42\\devign\\test\\records.jsonl",
+        "<repo>\\02_Arm_B0_Source_Only\\output\\kaggle_20261101_duchuynguyen1802\\grace_b0_runs\\reveal\\test\\records.jsonl",
+        "<repo>\\03_Arm_B1_Graph_Only\\output\\kaggle_run_02\\grace_b1_runs\\reveal\\test\\records.jsonl",
+        "<repo>\\Runs-management\\kaggle_outputs_20261107\\b1h2_test_latest\\b1_h2_test\\seed_42\\reveal\\test\\records.jsonl",
+        "<repo>\\Runs-management\\run_handoff_20261108\\completed_results\\b1_full_test_completed_20261108\\B1-full\\seed_42\\reveal\\test\\records.jsonl",
+        "<repo>\\Runs-management\\b1_shuf_kaggle_output_20261109\\b1_shuf_locked_20261108\\B1-shuf\\seed_42\\reveal\\test\\records.jsonl",
+        "<repo>\\Runs-management\\b1_shuf_kaggle_output_20261109\\b1_shuf_locked_20261108\\B1-shuf\\seed_43\\reveal\\test\\records.jsonl",
+        "<repo>\\Runs-management\\b1_shuf_kaggle_output_20261109\\b1_shuf_locked_20261108\\B1-shuf\\seed_44\\reveal\\test\\records.jsonl",
+        "<repo>\\01_Author_Baseline_Unified\\output\\local_full\\inference_qwen_q4_b2_frozen_donor_20261102\\reveal\\test\\records.jsonl",
+        "<repo>\\04_Arm_B2_Flip\\output\\kaggle_20261105_quangdung1111_run2\\grace_b2_flip_frozen_donor_20261104_inherit_b2_9h30\\reveal\\test\\records.jsonl",
+        "<repo>\\Runs-management\\run_handoff_20261108\\completed_results\\B2-labelonly\\seed_42\\reveal\\test\\records.jsonl",
+        "<repo>\\Runs-management\\run_handoff_20261108\\completed_results\\B2-nolabel\\seed_42\\reveal\\test\\records.jsonl",
+        "<repo>\\06_Arm_B2_Rand\\test_results_20261107\\seed_42\\reveal\\test\\records.jsonl",
+        "<repo>\\06_Arm_B2_Rand\\test_results_20261107\\seed_43\\reveal\\test\\records.jsonl",
+        "<repo>\\06_Arm_B2_Rand\\test_results_20261107\\seed_44\\reveal\\test\\records.jsonl",
+        "<repo>\\Runs-management\\run_handoff_20261108\\completed_results\\B2-rep\\seed_42\\reveal\\test\\records.jsonl",
+        "--dst",
+        "<repo>\\runs\\reproduce\\final",
+        "--groups-csv",
+        "<repo>\\runs\\final\\groups.csv"
+      ]
+    },
+    {
+      "step": "evaluate_final_tables_prereg",
+      "exit": 0,
+      "seconds": 1245.1,
+      "argv": [
+        "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\claude\\2d7e55eb8a01d933\\a848a05c-b1d1-4912-bb52-ae3b2d28b7b2\\scratchpad\\venv-repro312\\Scripts\\python.exe",
+        "-m",
+        "grace_diag.evaluate_final",
+        "--runs",
+        "<repo>\\runs\\reproduce\\final",
+        "--protocol",
+        "<repo>\\configs\\protocol.yaml",
+        "--anchor-csv",
+        "<repo>\\runs\\reproduce\\anchor_scores.csv",
+        "--thresholds",
+        "<repo>\\configs\\thresholds.prereg.json",
+        "--out",
+        "<repo>\\runs\\reproduce\\tables_prereg"
+      ]
+    },
+    {
+      "step": "evaluate_final_tables_corrected",
+      "exit": 0,
+      "seconds": 1430.5,
+      "argv": [
+        "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\claude\\2d7e55eb8a01d933\\a848a05c-b1d1-4912-bb52-ae3b2d28b7b2\\scratchpad\\venv-repro312\\Scripts\\python.exe",
+        "-m",
+        "grace_diag.evaluate_final",
+        "--runs",
+        "<repo>\\runs\\reproduce\\final",
+        "--protocol",
+        "<repo>\\configs\\protocol.yaml",
+        "--anchor-csv",
+        "<repo>\\runs\\reproduce\\anchor_scores.csv",
+        "--thresholds",
+        "<repo>\\configs\\thresholds_corrected.json",
+        "--out",
+        "<repo>\\runs\\reproduce\\tables_corrected"
+      ]
+    },
+    {
+      "step": "step6_canonical",
+      "exit": 0,
+      "seconds": 536.0,
+      "argv": [
+        "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\claude\\2d7e55eb8a01d933\\a848a05c-b1d1-4912-bb52-ae3b2d28b7b2\\scratchpad\\venv-repro312\\Scripts\\python.exe",
+        "<repo>\\reproduction\\_step6_canonical.py",
+        "<repo>\\runs\\reproduce\\step6"
+      ]
+    },
+    {
+      "step": "pa1_control",
+      "exit": 0,
+      "seconds": 69.2,
+      "argv": [
+        "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\claude\\2d7e55eb8a01d933\\a848a05c-b1d1-4912-bb52-ae3b2d28b7b2\\scratchpad\\venv-repro312\\Scripts\\python.exe",
+        "<repo>\\Runs-management\\analysis_pa1_20261111\\recompute.py",
+        "--out",
+        "<repo>\\runs\\reproduce\\pa1_control"
+      ]
+    },
+    {
+      "step": "pa1_canonical",
+      "exit": 0,
+      "seconds": 66.3,
+      "argv": [
+        "C:\\Users\\ADMIN\\AppData\\Local\\Temp\\claude\\2d7e55eb8a01d933\\a848a05c-b1d1-4912-bb52-ae3b2d28b7b2\\scratchpad\\venv-repro312\\Scripts\\python.exe",
+        "<repo>\\reproduction\\_pa1_canonical.py",
+        "<repo>\\runs\\reproduce\\step6\\step6_lock_64fb2c99d904_rerun_canonical_b2_20261125",
+        "<repo>\\runs\\reproduce\\pa1_canonical"
+      ]
+    }
+  ],
+  "table_d_canonical": {
+    "devign": {
+      "tau_shared": 0.53,
+      "mcc_pre": 0.2865809753567632,
+      "mcc_post": 0.284965728502562,
+      "delta_mcc": -0.0016152468542011689,
+      "ci_lo": -0.010705478411467835,
+      "ci_hi": 0.0074804349675571865,
+      "repairs": 400,
+      "random_p95": 464.0,
+      "h5_3_met_at_p95": true
+    },
+    "reveal": {
+      "tau_shared": 0.2,
+      "mcc_pre": 0.3768604302630402,
+      "mcc_post": 0.3690352463538789,
+      "delta_mcc": -0.007825183909161315,
+      "ci_lo": -0.01685754014703994,
+      "ci_hi": -0.000982843960375357,
+      "repairs": 164,
+      "random_p95": 173.3,
+      "h5_3_met_at_p95": true
+    }
+  },
+  "result": "PASS"
+}

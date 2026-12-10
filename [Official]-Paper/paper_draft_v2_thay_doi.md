@@ -62,6 +62,6 @@ Thầy đồng ý hoàn thiện bài tạp chí dựa trên v2 và gửi bản W
   Nguồn: `GRACE/B3v2/evidence/b3_deltas.json` tại `final-v4`.
 
 **Còn lại** (kế hoạch `lave-vulnerability-detection/docs/plans/2026-12-10_plan_chay-thuc-nghiem-va-hoan-thien-bai.md`, GĐ 7):
-- P4: chạy gói tái lập từ một commit sạch với scikit-learn 1.5.2 (Bảng E đã dựng lại khớp, sai lệch 3,3e-16, ngày 10/12).
+- ~~P4~~ **Xong 10/12:** chạy gói tái lập từ commit sạch với scikit-learn 1.5.2. Lượt chính đạt 27/27. Bảng E khớp (sai lệch 3,26e-16) và trùng byte. Bảng độ nhạy chạy xong. Chi tiết ở [`reproduction/evidence_20261210_clean/`](../reproduction/evidence_20261210_clean/README.md).
 - P6: viết mục E1 và E2 khi có kết quả.
 - P7: bản v3, chọn tạp chí và áp mẫu.

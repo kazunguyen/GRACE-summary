@@ -69,6 +69,8 @@ Lượt kiểm ngày 30/11 trên laptop Windows 11, Python 3.12.4, tổng 50 ph�
 
 Báo cáo của lượt này: [evidence_20261130/REPRODUCTION_REPORT.md](evidence_20261130/REPRODUCTION_REPORT.md). Kết quả: đạt toàn bộ 27 phép kiểm (bảng A/B/C trùng byte với bản trong bài; Step 6 trùng lượt 25/11; sổ PA1 11/11 trùng byte). Báo cáo ghi `relevant_paths_dirty: true` vì lúc chạy, các script trong `reproduction/` chưa được commit; commit gốc là `b4c504e`.
 
+**Lượt từ commit sạch ngày 10/12/2026** (bản thảo v2.1, scikit-learn 1.5.2, Python 3.12.4): PASS 27/27, `relevant_paths_dirty: false`. Bảng E và bảng độ nhạy cũng chạy lại được từ commit sạch. Xem [evidence_20261210_clean/](evidence_20261210_clean/README.md).
+
 Sổ PA1 dùng Step 6 B2 chuẩn được lưu trong [evidence_20261130/pa1_canonical/](evidence_20261130/pa1_canonical/). So với sổ 11/11, chỉ đổi 18 ô của các dòng P-PRE/P-POST Devign ([danh sách](evidence_20261130/pa1_canonical_vs_committed.csv)), không phán quyết nào đổi.
 
 ## Lưu ý
